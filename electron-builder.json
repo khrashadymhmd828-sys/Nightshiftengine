@@ -1,0 +1,34 @@
+{
+  "appId": "com.nightshiftengine.app",
+  "productName": "Night shift engine",
+  "files": [
+    "main.js",
+    "preload.js",
+    "index.html",
+    "style.css",
+    "script.js",
+    "assets/**/*"
+  ],
+  "directories": {
+    "output": "dist",
+    "buildResources": "build"
+  },
+  "win": {
+    "target": [
+      "portable",
+      "nsis"
+    ],
+    "icon": "icon.ico"
+  },
+  "portable": {
+    "artifactName": "${productName}-${version}-Portable.${ext}"
+  },
+  "nsis": {
+    "artifactName": "${productName}-${version}-Setup.${ext}",
+    "oneClick": false,
+    "perMachine": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true
+  },
+  "compression": "maximum"
+}

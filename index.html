@@ -1,0 +1,3403 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NightShift Engine 1.0</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&family=Orbitron:wght@500;700&display=swap');
+:root{--bg:#090d14;--panel:#151d29;--line:#2b3a4d;--accent:#56d6c3;--txt:#e8f0f7;--muted:#9aabba}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 20% 0,#1a2939,#080b11 55%);color:var(--txt);font-family:Vazirmatn, sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:#202d3c;color:var(--txt);padding:9px 13px;border-radius:9px}button:hover{border-color:var(--accent)}input,select,textarea{background:#0b121c;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:9px;width:100%}label{display:block;color:#b9c9d8;font-size:13px;margin:9px 0 5px}.app{display:grid;grid-template-columns:220px 1fr;min-height:100vh}.side{background:#0d141e;border-left:1px solid var(--line);padding:18px}[dir="ltr"] .side{border-left:0;border-right:1px solid var(--line)}.brand{font-weight:800;color:var(--accent);font-size:20px;margin:5px 0 22px}.nav{display:grid;gap:7px}.nav button{text-align:right;background:transparent}[dir="ltr"] .nav button{text-align:left}.nav button.active{background:#1c3440;border-color:#376b6b;color:#8ef3e3}.main{padding:22px;max-width:1450px;width:100%;margin:auto}.page{display:none}.page.active{display:block}.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}.head h1{font-size:22px;margin:0}.muted{color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:13px}.card{background:linear-gradient(145deg,#172231,#111923);border:1px solid var(--line);border-radius:14px;padding:15px;margin-bottom:13px}.card h3{margin:0 0 12px;font-size:16px}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.small{font-size:12px;color:var(--muted)}.item{padding:10px;border:1px solid var(--line);border-radius:9px;margin:7px 0;background:#0d1621}.item strong{display:block}.danger{color:#ff9b9b}.primary{background:#17675e;border-color:#2b9c8c}.preview{width:100%;height:160px;object-fit:contain;background:#080d13;border:1px dashed #425367;border-radius:9px;margin-top:8px}.game-shell{position:relative;min-height:500px;background:#05080d;border:2px solid #536274;border-radius:15px;overflow:hidden}.scene{position:absolute;inset:0;background:#141e29 center/cover no-repeat;display:grid;place-items:center}.scene:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 28%,rgba(0,0,0,.62) 100%),rgba(0,0,0,var(--office-darkness,.22));pointer-events:none}.scene-title{z-index:1;background:#0009;padding:12px 20px;border-radius:8px;font-size:20px}.hud{position:absolute;z-index:10;top:12px;right:12px;left:12px;display:flex;justify-content:space-between;pointer-events:none}.hud span{background:#000b;padding:7px 11px;border-radius:7px}.game-controls{position:absolute;z-index:18;bottom:15px;left:15px;right:15px;display:flex;justify-content:center;gap:9px;flex-wrap:wrap}.game-controls button{background:#111c2bdc;border:1px solid #b5c7d7;border-radius:5px;min-width:78px}.monitor{display:none;position:absolute;z-index:12;inset:7% 5%;background:#090f18f5;border:3px solid #758a9c;box-shadow:0 0 0 100vmax #0009;padding:13px}.monitor.open{display:block}.monitor-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.cam-layout{display:grid;grid-template-columns:1fr 180px;gap:12px;height:calc(100% - 45px)}.cam-feed{background:#030609 center/cover no-repeat;border:2px solid #566779;position:relative;display:grid;place-items:center;overflow:hidden}.cam-feed.glitch:before{content:"";position:absolute;inset:0;opacity:var(--glitch,.35);background:repeating-linear-gradient(0deg,#fff5 0 1px,transparent 1px 4px);animation:scan .11s infinite;mix-blend-mode:screen}.cam-feed.glitch:after{content:"";position:absolute;inset:0;opacity:var(--glitch,.35);background:linear-gradient(90deg,transparent 0 20%,#9ef4ff88 40%,transparent 58%),repeating-linear-gradient(0deg,transparent 0 25px,#f447 26px 28px);animation:shift .38s infinite steps(2)}@keyframes scan{50%{transform:translateY(3px)}}@keyframes shift{50%{transform:translateX(12px)}}.cam-label{z-index:2;background:#000b;padding:8px 12px}.cam-list{overflow:auto;display:flex;flex-direction:column;gap:6px}.cam-list button{text-align:right;border-radius:3px}.cam-list button.sel{background:#27645e;border-color:#73e5d5}.monitor-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.scene.flash{filter:brightness(1.62) contrast(1.08) saturate(1.08)}.scene.flash:after{background:rgba(255,255,225,.10)!important;box-shadow:none!important}.mask-overlay{display:none;position:absolute;z-index:20!important;inset:0;background:#08152244 center/cover no-repeat;pointer-events:auto!important}.mask-overlay.on{display:block}.menu-screen{min-height:390px;background:#080d14 center/cover no-repeat;border:1px solid #526276;border-radius:14px;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden}.menu-screen:before{content:"";position:absolute;inset:0;background:#0008}.menu-inner{position:relative;z-index:1}.menu-inner h2{font-size:clamp(28px,5vw,54px);font-family:Orbitron,Vazirmatn,sans-serif;letter-spacing:2px;text-shadow:0 0 12px #80f5e9}.menu-glitch{animation:menuPulse 2.8s infinite}@keyframes menuPulse{0%,92%,100%{text-shadow:0 0 9px #67e9dd;transform:none}94%{text-shadow:4px 0 #f55,-4px 0 #5ff;transform:translateX(2px)}96%{opacity:.7;transform:translateX(-2px)}}.map{display:flex;gap:8px;flex-wrap:wrap}.mapnode{padding:8px 12px;border:1px solid #4b687d;background:#101c29;border-radius:8px}.mapnode:after{content:"";display:inline-block;width:18px;border-top:1px dashed #6de0d0;margin:0 8px;vertical-align:middle}.hidden{display:none!important}
+#game.monitor-active #maskBtn,#game.monitor-active #flashZoneBtn,#game.monitor-active #officeAnimLayer,#game.monitor-active #phantomOfficeLayer{display:none!important}
+#game.kb-only #controls,#game.kb-only #flashZoneBtn,#game.kb-only #closeMask{display:none!important}
+/* Classic FNAF-inspired menu and CCTV treatment */
+.menu-screen.classic-menu{display:block;text-align:left;direction:ltr;background:#050505 center/cover no-repeat;min-height:390px;color:#ddd;border:1px solid #6e7a83;border-radius:0;}
+.menu-screen.classic-menu:before{background:linear-gradient(90deg,#000d 0%,#0009 42%,#0002 100%);}
+.menu-screen.classic-menu:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,#fff1 4px 5px);}
+.classic-menu-inner{position:absolute;z-index:2;left:5%;top:9%;width:min(360px,52%);text-align:left;direction:ltr;}
+.classic-menu-inner h2{font-family:Impact,Orbitron,sans-serif;font-size:clamp(28px,5vw,54px);line-height:1.02;letter-spacing:2px;color:#e5e5e5;text-shadow:3px 3px #000,0 0 5px #aaa;margin:0 0 24px;text-transform:uppercase;}
+.classic-menu-options{display:grid;gap:9px;justify-items:start;}
+.classic-menu-options button{background:transparent;border:0;border-radius:0;padding:3px 0;color:#d7d7d7;font-family:Georgia,serif;font-size:clamp(16px,2.2vw,23px);text-align:left;text-shadow:2px 2px #000;min-width:190px;}
+.classic-menu-options button:before{content:"» ";color:#eee;opacity:0;}
+.classic-menu-options button:hover:before{opacity:1;}
+.classic-menu-options button:hover{color:#fff;border:0;transform:translateX(3px);}
+.menu-version{margin-top:28px;color:#aaa;font:11px Georgia,serif;}
+.menu-settings{position:absolute;z-index:12;inset:10%;background:#080b0eeF;border:1px solid #77838d;padding:20px;display:none;overflow:auto;text-align:left;direction:ltr;}
+.menu-settings.open{display:block;}
+.menu-settings h3{font:24px Georgia,serif;margin:0 0 14px;}
+.menu-settings label{direction:rtl;text-align:right;}
+.menu-settings button{margin-top:12px;}
+.cam-feed.classic-camera{border:4px solid #a6aeb5;box-shadow:inset 0 0 45px #000,0 0 0 2px #111,0 0 7px #ff4e9a,0 0 11px #4fffe3;filter:contrast(1.2) brightness(.72) saturate(.75);}
+.cam-feed.classic-camera:before{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#fff1 0 1px,transparent 2px 4px),linear-gradient(90deg,#ff31551c,transparent 35%,#31eaff18);mix-blend-mode:screen;}
+.cam-feed.classic-camera:after{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;box-shadow:inset 0 0 55px #000, inset 2px 0 #ff4a8b88, inset -2px 0 #39e8ff88;}
+.game-shell>.menu-screen{position:absolute;inset:0;z-index:26;min-height:0;border:0;border-radius:0}.game-shell>.menu-screen .menu-inner{padding:18px}.game-shell>.menu-screen:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 4px,#ffffff08 5px 6px)}.cam-feed{border:4px solid #6c7782;background-color:#020406;box-shadow:inset 0 0 30px #000}.cam-list button{font-family:Orbitron,Vazirmatn,sans-serif;text-align:center;background:#18212b;border:1px solid #56616d;border-radius:2px}.office-preview{height:170px;background:#080d13 center/cover no-repeat;border:1px dashed #536779;border-radius:8px}.cam-feed.glitch{filter:contrast(1.18) saturate(.75)}.game-controls button{border-radius:2px;text-transform:uppercase}.game-controls .icon-btn{min-width:80px;min-height:54px;background-position:center;background-size:contain;background-repeat:no-repeat}
+.reduced-motion *{animation:none!important;transition:none!important}.menu-settings input[type=range]{direction:ltr}.menu-settings button{background:#20252a;border:1px solid #68727a;border-radius:0;color:#ddd}
+@media(max-width:760px){.app{grid-template-columns:1fr}.side{border-left:0;border-bottom:1px solid var(--line)}.nav{grid-template-columns:repeat(3,1fr)}.nav button{font-size:12px;padding:7px}.main{padding:12px}.cam-layout{grid-template-columns:1fr;height:calc(100% - 45px)}.cam-list{flex-direction:row;max-height:70px}.cam-list button{white-space:nowrap}.game-shell{min-height:450px}.classic-menu-inner{left:5%;top:8%;width:78%}.classic-menu-inner h2{font-size:30px}.classic-menu-options button{font-size:18px}.menu-settings{inset:5%;padding:14px}}
+
+/* 0.8: full-screen CCTV, mask and mobile office controls */
+.game-shell{min-height: min(82vh,760px);height:min(82vh,760px);border-radius:12px;touch-action:pan-y}
+.scene{background-size:cover;background-position:50% center;touch-action:pan-y;cursor:grab}
+.scene:active{cursor:grabbing}
+.scene-title{display:none!important}
+.monitor{inset:0!important;border:0!important;border-radius:0!important;padding:clamp(8px,2vw,18px)!important;box-shadow:none!important;background:#05080df7!important}
+.cam-layout{grid-template-columns:minmax(0,1fr) minmax(110px,190px)!important;height:calc(100% - 48px)!important}
+.cam-layout>div:first-child{display:flex;flex-direction:column;min-height:0}
+.cam-feed{flex:1;min-height:0;background-size:cover!important;background-position:center!important}
+.cam-list{max-height:100%;min-height:0}
+.monitor-top{min-height:38px}
+.mask-overlay{z-index:20!important;inset:0!important;background-size:cover!important;background-position:center!important;background-color:#02040a!important;pointer-events:auto!important}
+.mask-overlay.on{display:block}
+.mask-close{position:absolute;z-index:22;right:12px;bottom:14px;left:12px;width:calc(100% - 24px);min-height:56px;background:#111c2bf2;border:2px solid #d4e4ef;border-radius:8px;font-size:18px}
+.game-shell.mask-active .game-controls,.game-shell.mask-active .hud,.game-shell.mask-active .monitor,.game-shell.mask-active #flashZoneBtn{display:none!important}
+.game-shell.monitor-active #maskBtn,.game-shell.monitor-active #flashZoneBtn,.game-shell.monitor-active #officeAnimLayer,.game-shell.monitor-active #phantomOfficeLayer{display:none!important}
+.game-shell.kb-only-mode .game-controls,.game-shell.kb-only-mode #flashZoneBtn,.game-shell.kb-only-mode #maskCloseBtn{display:none!important}
+.code-preview-textarea{width:100%;height:320px;font-family:Courier New,monospace;font-size:12px;direction:ltr;text-align:left;background:#060a10;color:#8ef3e3;border:1px solid #2b3a4d;border-radius:9px;padding:10px;resize:vertical}
+.live-code-iframe{width:100%;height:460px;border:2px solid #3c5268;border-radius:10px;background:#03060b}
+.game-controls button{min-height:48px}
+.control-image-button{background-position:center!important;background-size:contain!important;background-repeat:no-repeat!important;color:transparent!important;text-shadow:none!important;min-width:72px;min-height:52px}
+@media(max-width:650px){
+ .game-shell{height:78vh;min-height:560px}
+ .monitor{padding:7px!important}
+ .cam-layout{grid-template-columns:1fr 104px!important;gap:6px!important}
+ .cam-list button{font-size:12px;padding:8px 4px}
+ .monitor-actions{gap:4px}
+ .monitor-actions button{font-size:12px;padding:7px}
+ .mask-close{bottom:10px;min-height:54px}
+}
+
+/* Flashlight beam: circular center spotlight with dark surroundings */
+.scene.flash:after{z-index:2;pointer-events:none}
+/* Camera name badge: upper-right corner of the camera feed */
+.cam-feed{position:relative}
+.cam-feed .cam-label{
+ position:absolute!important;
+ top:12px!important;
+ right:12px!important;
+ left:auto!important;
+ bottom:auto!important;
+ z-index:3!important;
+ display:inline-block;
+ width:max-content;
+ max-width:calc(100% - 24px);
+ overflow:hidden;
+ text-overflow:ellipsis;
+ white-space:nowrap;
+ background:rgba(0,0,0,.78)!important;
+ border:1px solid rgba(210,230,245,.45);
+ border-radius:3px;
+ padding:7px 12px!important;
+ font-size:clamp(12px,2vw,17px);
+}
+
+/* NightShift 1.1: office atmosphere and camera-only effects */
+.office-atmosphere{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.office-dust-particle{position:absolute;width:2px;height:2px;border-radius:50%;background:rgba(225,235,235,.42);box-shadow:0 0 3px rgba(220,240,255,.25);animation:dustFloat var(--dur,12s) linear infinite;opacity:var(--op,.35)}
+@keyframes dustFloat{0%{transform:translate3d(0,20px,0);opacity:0}12%{opacity:var(--op,.35)}85%{opacity:var(--op,.35)}100%{transform:translate3d(var(--drift,25px),-110vh,0);opacity:0}}
+.scene.office-dim{filter:brightness(.18) saturate(.65)!important;transition:filter .07s linear}
+.scene.office-lit{filter:brightness(1) saturate(1);transition:filter .12s linear}
+.cam-feed.fx-noise:before{opacity:var(--noise,.25)!important}
+.cam-feed.fx-scan:after{background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.18) 4px 5px)!important;opacity:var(--scan,.35)!important}
+.cam-feed.fx-color{ text-shadow:1px 0 rgba(255,30,70,.6),-1px 0 rgba(30,220,255,.6)}
+.cam-feed.fx-color .cam-label{ text-shadow:1px 0 #f55,-1px 0 #5ff}
+.cam-feed.fx-static{animation:camJitter .24s steps(2,end) infinite}.cam-feed.heavy-camera{filter:contrast(1.42) brightness(.62) saturate(.55)!important}.cam-feed.heavy-camera:before{opacity:.72!important;background:repeating-linear-gradient(0deg,#fff3 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,transparent 0 20px,#9ff2 21px 22px)!important}
+@keyframes camJitter{0%,100%{transform:translate(0)}25%{transform:translate(1px,-1px)}50%{transform:translate(-1px,1px)}75%{transform:translate(1px,1px)}}
+#camFxPreview{background:linear-gradient(135deg,#17263b,#05070c 60%,#29313a)}
+
+/* NightShift 1.0 release polish */
+.menu-screen{background-color:#050505!important}
+.menu-screen:before{background:linear-gradient(90deg,rgba(0,0,0,.84),rgba(0,0,0,.22) 70%),repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.025) 4px 5px)!important}
+.menu-screen.fx-classic:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 35%,rgba(0,0,0,.62) 100%),repeating-linear-gradient(0deg,transparent 0 2px,#fff1 3px 4px);animation:menuCrt 5s infinite}
+.menu-screen.fx-classic .classic-menu-inner h2{animation:classicTitle 7s infinite}
+@keyframes menuCrt{0%,88%,100%{opacity:.55}90%{opacity:.85}92%{opacity:.35}94%{opacity:.7}}
+@keyframes classicTitle{0%,92%,100%{opacity:1;text-shadow:2px 2px #000}93%{opacity:.72;text-shadow:3px 0 #f55,-3px 0 #5ff}95%{opacity:1}}
+.menu-corner-link{position:absolute;z-index:5;right:14px;top:14px;width:54px;height:54px;border:1px solid #aeb8c266;background:#0009;border-radius:4px;display:grid;place-items:center;overflow:hidden}
+.menu-corner-link img{width:100%;height:100%;object-fit:cover}.engine-watermark{position:absolute;z-index:30;bottom:7px;left:50%;transform:translateX(-50%);font:800 11px Orbitron,Arial,sans-serif;letter-spacing:2px;color:#f0f6fc;opacity:.78;pointer-events:none;white-space:nowrap;text-shadow:0 1px 4px #000,0 0 8px #000a}
+.scene.flash:before{content:"";position:absolute;z-index:3;inset:0;pointer-events:none;background:radial-gradient(circle at var(--beam-x,50%) var(--beam-y,48%),rgba(255,255,225,.68) 0%,rgba(255,255,220,.38) 13%,rgba(255,255,220,.10) 29%,transparent 43%);mix-blend-mode:screen}
+.scene.flash{filter:brightness(.62) contrast(1.12)!important}.scene.flash:after{background:rgba(0,0,0,.18)!important}
+.cam-feed.classic-camera{filter:contrast(1.25) brightness(.78) saturate(.72)!important}
+.cam-feed.classic-camera:before{background:repeating-linear-gradient(0deg,rgba(255,255,255,.08) 0 1px,transparent 2px 4px),linear-gradient(90deg,transparent,#9beaff15,transparent)!important}
+
+/* NightShift 1.3 classic mobile controls + 1.4 enhancements */
+.project-name-row{display:block;width:100%;text-align:right;background:transparent;border:0;border-bottom:1px solid #ffffff20;border-radius:0;padding:13px 8px;color:#e8edf2;font-size:17px;font-weight:700;cursor:pointer}[dir="ltr"] .project-name-row{text-align:left}
+.project-name-row:hover{background:#ffffff0b;color:#80e7d8}
+.game-controls{position:absolute!important;left:50%!important;right:auto!important;bottom:12px!important;top:auto!important;transform:translateX(-50%)!important;width:min(94%,560px);display:flex;justify-content:space-between;align-items:flex-end;gap:18px;z-index:18;pointer-events:none}
+.game-controls button{pointer-events:auto;position:relative;width:72px;height:66px;min-width:60px;border:1px solid #aeb8bb55;border-radius:5px;background:linear-gradient(180deg,#333a3c,#0b0e10 75%);box-shadow:0 5px 16px #000b,inset 0 1px 3px #ffffff22;color:transparent;font-size:0;overflow:hidden}
+.game-controls button:focus{outline:1px solid #c7d6d8}
+#monitorBtn:before{content:"";position:absolute;inset:10px 18px 8px;border:4px solid #7f8988;border-bottom-width:8px;border-radius:3px;background:linear-gradient(135deg,#182024,#050708);box-shadow:inset 0 0 12px #9fb3b322}
+#monitorBtn:after{content:"";position:absolute;left:29px;right:29px;bottom:3px;height:5px;background:#aeb8b8;border-radius:2px}
+#maskBtn{border-color:#a22d36;background:linear-gradient(180deg,#81252c,#26090d 80%);border-radius:8px 8px 22px 22px;box-shadow:0 0 14px #b51d2d55,inset 0 0 12px #ff5b6333}
+#maskBtn:before{content:"";position:absolute;left:13px;right:13px;top:10px;height:30px;border:3px solid #d34b52;border-radius:50% 50% 42% 42%;background:linear-gradient(90deg,transparent 35%,#e05b60 36% 42%,transparent 43% 57%,#e05b60 58% 64%,transparent 65%)}
+/* Custom image support for monitor & mask buttons */
+#monitorBtn.has-custom-img,#maskBtn.has-custom-img,#audioLureBtn.has-custom-img,#closeMonitorBtn.has-custom-img,#maskCloseBtn.has-custom-img{background-size:contain!important;background-position:center!important;background-repeat:no-repeat!important;background-color:transparent!important;border-color:transparent!important;box-shadow:none!important;color:transparent!important;font-size:0!important}
+#monitorBtn.has-custom-img:before,#monitorBtn.has-custom-img:after,#maskBtn.has-custom-img:before,#maskBtn.has-custom-img:after{display:none!important}
+/* Flashlight special bracket 「   」 button in front of office */
+#flashZoneBtn{position:absolute;z-index:16;left:50%;top:48%;transform:translate(-50%,-50%);width:150px;height:110px;background:transparent!important;border:0!important;box-shadow:none!important;cursor:pointer;display:grid;place-items:center;padding:0;color:rgba(255,255,255,0.45);transition:color .15s,transform .15s}
+#flashZoneBtn:hover,#flashZoneBtn.active{color:rgba(255,255,220,0.92);transform:translate(-50%,-50%) scale(1.04)}
+#flashZoneBtn:before,#flashZoneBtn:after{content:"";position:absolute;width:24px;height:24px;border-color:currentColor;border-style:solid;pointer-events:none}
+#flashZoneBtn:before{top:0;left:0;border-width:3px 0 0 3px}
+#flashZoneBtn:after{bottom:0;right:0;border-width:0 3px 3px 0}
+.game-controls button.hidden,#flashZoneBtn.hidden{display:none!important}
+#scene.flash{filter:brightness(.92) contrast(1.05)!important}
+#scene.flash:before{background:radial-gradient(ellipse at var(--beam-x,50%) var(--beam-y,48%),rgba(255,255,225,.78) 0%,rgba(255,255,220,.55) 22%,rgba(255,255,220,.20) 55%,rgba(255,255,220,.06) 82%,transparent 100%)!important;mix-blend-mode:screen;inset:0}
+#scene.flash:after{background:transparent!important}
+.menu-screen.fx-classic:before{animation:menuClassicFlicker 6s infinite}
+.menu-screen.fx-classic:after{mix-blend-mode:screen}
+@keyframes menuClassicFlicker{0%,88%,91%,100%{opacity:1}89%{opacity:.55}90%{opacity:.82}93%{opacity:.94}}
+
+/* Classic FNAF Static Snow Overlay (for Menu BG & Custom BG) */
+.fnaf-static-snow{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:var(--snow-op,0.22);background-image:
+  repeating-radial-gradient(circle at 17% 32%, rgba(255,255,255,.85) 0 1px, transparent 1px 3px),
+  repeating-radial-gradient(circle at 73% 68%, rgba(255,255,255,.75) 0 1px, transparent 1px 4px),
+  repeating-linear-gradient(0deg, rgba(255,255,255,.16) 0 1px, rgba(0,0,0,.25) 1px 3px);
+background-size:90px 90px, 130px 130px, 100% 4px;
+animation:fnafSnowAnim .14s steps(2) infinite;mix-blend-mode:screen}
+@keyframes fnafSnowAnim{
+  0%{background-position:0 0, 0 0, 0 0}
+  25%{background-position:23px -17px, -31px 19px, 0 1px}
+  50%{background-position:-19px 29px, 41px -13px, 0 2px}
+  75%{background-position:37px 11px, -17px -27px, 0 3px}
+  100%{background-position:0 0, 0 0, 0 0}
+}
+
+/* Menu Video Background */
+.menu-bg-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none}
+
+/* Fullscreen Overlays inside Game Shell (Night Intro, Newspaper, Cutscene, Jumpscare, Game Over, Win) */
+.game-overlay-screen{position:absolute;inset:0;z-index:45;background:#020306;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;overflow:hidden}
+.game-overlay-screen.open{display:flex}
+.night-intro-text{font-family:Orbitron,Georgia,Vazirmatn,sans-serif;font-size:clamp(26px,5vw,46px);color:#f0f4f8;letter-spacing:2px;text-shadow:0 0 16px rgba(255,255,255,.35);animation:fadeInOut 2.8s ease forwards}
+.night-intro-sub{font-size:clamp(15px,2.5vw,22px);color:#9aabba;margin-top:12px}
+@keyframes fadeInOut{0%{opacity:0;transform:scale(.96)}20%{opacity:1;transform:scale(1)}85%{opacity:1}100%{opacity:0}}
+
+.media-overlay-img,.media-overlay-vid{max-width:100%;max-height:78%;object-fit:contain;border:1px solid #3c4a59;border-radius:6px}
+.skip-overlay-btn{position:absolute;bottom:18px;right:18px;z-index:48;background:#111c2be6;border:1px solid #8ea2b5;color:#fff;padding:8px 16px;border-radius:6px}
+
+/* Jumpscare Layer */
+#jumpscareOverlay{z-index:55;background:#000}
+#jumpscareImg{width:100%;height:100%;object-fit:cover;animation:jsShake .07s infinite}
+@keyframes jsShake{0%{transform:translate(0,0) scale(1.04)}25%{transform:translate(-8px,6px) scale(1.07)}50%{transform:translate(8px,-6px) scale(1.05)}75%{transform:translate(-6px,-8px) scale(1.08)}100%{transform:translate(6px,8px) scale(1.04)}}
+
+/* Game Over Screen */
+#gameOverOverlay{z-index:52;background:#040406 center/cover no-repeat}
+#gameOverOverlay:before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.55);pointer-events:none}
+.gameover-box{position:relative;z-index:2;max-width:540px;padding:20px}
+.gameover-box h2{font-family:Impact,Orbitron,Vazirmatn,sans-serif;font-size:clamp(32px,6vw,60px);color:#e03131;margin:0 0 12px;text-shadow:3px 3px #000}
+.gameover-box p{font-size:clamp(15px,2.5vw,20px);color:#e8edf2;line-height:1.6;text-shadow:1px 1px #000;margin-bottom:20px}
+
+/* Phantom in Office Layer - strictly below controls, HUD, mask, and monitor */
+#phantomOfficeLayer{position:absolute;inset:0;z-index:4;pointer-events:none;background-position:center;background-size:contain;background-repeat:no-repeat;opacity:0;transition:opacity .12s linear}
+/* Office Animatronic Layer */
+#officeAnimLayer{position:absolute;inset:0;z-index:3;pointer-events:none;background-position:center;background-size:cover;background-repeat:no-repeat;display:none}
+
+/* Corner Helper Hint Box */
+.corner-hint-box{position:absolute;z-index:25;max-width:260px;background:rgba(8,14,22,.84);border:1px solid rgba(130,175,200,.45);color:#dcebf7;padding:8px 12px;border-radius:7px;font-size:12px;line-height:1.5;pointer-events:none;box-shadow:0 4px 14px #0009;transition:opacity .4s ease}
+.corner-hint-box.bottom-right{bottom:14px;right:14px}
+.corner-hint-box.bottom-left{bottom:14px;left:14px}
+.corner-hint-box.top-right{top:52px;right:14px}
+.corner-hint-box.top-left{top:52px;left:14px}
+
+/* Route step builder card */
+.route-step{display:grid;grid-template-columns:1fr 1fr 90px auto;gap:7px;align-items:center;padding:8px;border:1px solid #2b3a4d;border-radius:8px;background:#0a111a;margin-bottom:6px}
+@media(max-width:650px){.route-step{grid-template-columns:1fr 1fr}}
+
+/* Movement glitch overlay (blocks camera briefly when a bot moves) */
+.cam-move-glitch{position:absolute;inset:0;z-index:6;display:none;background:#020408 center/cover no-repeat;align-items:center;justify-content:center;overflow:hidden}
+.cam-move-glitch.active{display:flex;animation:moveGlitchShake .08s steps(2) infinite}
+.cam-move-glitch.noise-only{background:
+  repeating-linear-gradient(0deg,rgba(255,255,255,.32) 0 2px,rgba(0,0,0,.85) 2px 5px),
+  repeating-linear-gradient(90deg,rgba(255,50,80,.28) 0 8px,rgba(40,220,255,.28) 8px 16px,#05070c 16px 24px)}
+@keyframes moveGlitchShake{0%{transform:translate(0,0);filter:contrast(2)}25%{transform:translate(-5px,3px);filter:invert(.15) contrast(2.2)}50%{transform:translate(5px,-3px);filter:contrast(1.8)}75%{transform:translate(-3px,-4px);filter:brightness(1.4)}100%{transform:translate(3px,4px)}}
+</style></head>
+<body>
+<div id="projectLauncher" style="position:fixed;z-index:1000;inset:0;background:radial-gradient(circle at 50% 0,#26384b,#05080d 65%);display:grid;place-items:center;padding:20px">
+  <div style="width:min(760px,100%);background:#101a27;border:1px solid #53677d;border-radius:18px;padding:24px;box-shadow:0 20px 70px #000b">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <div style="font:700 28px Orbitron,Arial;color:#80e7d8">NIGHTSHIFT ENGINE</div>
+      <button id="launcherLangBtn" onclick="toggleEngineLang()" style="font-size:13px">🌐 English / فارسی</button>
+    </div>
+    <h1 style="margin:8px 0" data-i18n="my_projects">پروژه‌های من</h1>
+    <p class="muted" data-i18n="projects_desc">پروژه‌ها روی همین مرورگر و همین دستگاه ذخیره می‌شوند.</p>
+    <div id="savedProjects" style="margin:16px 0"></div>
+    <div class="row">
+      <button class="primary" id="newProjectBtn" data-i18n="new_project">＋ پروژه‌ی جدید</button>
+      <button id="importProjectBtn" data-i18n="import_project">＋ افزودن پروژه</button>
+      <input id="importProjectFile" type="file" accept=".json,application/json" style="display:none">
+      <button id="openLastBtn" data-i18n="continue_last">ادامه‌ی آخرین پروژه</button>
+    </div>
+    <p class="small" data-i18n="transfer_hint">برای انتقال پروژه به دستگاه دیگر، از بخش خروجی فایل JSON پروژه را ذخیره کن.</p>
+  </div>
+</div>
+
+<div class="app">
+<aside class="side">
+  <div class="brand">🌙 NightShift 1.0</div>
+  <div style="margin-bottom:12px">
+    <button onclick="toggleEngineLang()" style="width:100%;font-size:12px;background:#152536;border-color:#3a5c78">🌐 زبان / Language: <b id="langBadge">فارسی</b></button>
+  </div>
+  <div class="nav">
+    <button class="active" data-page="dashboard" data-i18n="nav_dashboard">داشبورد</button>
+    <button data-page="myProjects" data-i18n="nav_my_projects">پروژه‌های من</button>
+    <button data-page="menu" data-i18n="nav_menu">منوی بازی</button>
+    <button data-page="office" data-i18n="nav_office">آفیس</button>
+    <button data-page="cameras" data-i18n="nav_cameras">دوربین‌ها</button>
+    <button data-page="cameraFx" data-i18n="nav_camfx">افکت دوربین</button>
+    <button data-page="characters" data-i18n="nav_chars">انیماترونیک‌ها</button>
+    <button data-page="logic" data-i18n="nav_logic">مسیر و حرکت ربات‌ها</button>
+    <button data-page="nights" data-i18n="nav_nights">شب‌ها، کاتسین و گیم‌اور</button>
+    <button data-page="controls" data-i18n="nav_controls">کنترل‌ها، صدا و فونت</button>
+    <button data-page="export" data-i18n="nav_export">خروجی بازی</button>
+    <button data-page="test" data-i18n="nav_test">تست بازی</button>
+  </div>
+</aside>
+
+<main class="main">
+<!-- DASHBOARD -->
+<section id="dashboard" class="page active">
+  <div class="head"><h1 data-i18n="dash_title">ساخت بازی ترسناک</h1><span class="muted" data-i18n="dash_sub">پروژه در مرورگر ذخیره می‌شود</span></div>
+  <div class="grid">
+    <div class="card"><h3 data-i18n="quick_start">شروع سریع</h3><p class="muted" data-i18n="quick_start_desc">اول دوربین‌ها و عکس‌هایشان را بساز، بعد انیماترونیک‌ها، مسیر حرکت، صداها و شب‌ها را تنظیم کن.</p><button class="primary" onclick="showPage('test')" data-i18n="run_test">اجرای تست بازی</button></div>
+    <div class="card"><h3 data-i18n="proj_struct">ساختار پروژه</h3><div id="stats" class="muted">۰ دوربین · ۰ ربات · ۰ مسیر</div></div>
+  </div>
+  <div class="card"><h3 data-i18n="tip_title">راهنمای سریع</h3><p class="muted" data-i18n="tip_desc">در منو، صدای منو پخش می‌شود و به محض زدن NEW GAME یا CONTINUE قطع شده و صفحه شروع شب نمایش داده می‌شود. در آفیس، با باز کردن مانیتور، صدای آفیس و صدای دوربین هم‌زمان پخش می‌شوند.</p></div>
+</section>
+
+<!-- MY PROJECTS PAGE -->
+<section id="myProjectsPage" class="page">
+  <div class="head">
+    <h1 data-i18n="my_projects">پروژه‌های من</h1>
+    <div class="row" style="flex:0 0 auto">
+      <button class="primary" onclick="saveToProjects()" data-i18n="save_my_proj_btn">ذخیره در پروژه‌های من</button>
+      <button onclick="newProject()" data-i18n="new_project">＋ پروژه‌ی جدید</button>
+    </div>
+  </div>
+  <div class="card">
+    <h3 data-i18n="saved_projects_list_head">فهرست پروژه‌های ذخیره‌شده</h3>
+    <p class="muted" data-i18n="projects_page_hint">روی نام هر پروژه کلیک کن تا بلافاصله باز شود و در ادیتور و تست بازی بارگذاری گردد.</p>
+    <div id="myProjectsPageList"></div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu" class="page">
+  <div class="head"><h1 data-i18n="menu_head">منوی بازی و افکت‌ها</h1></div>
+  <div class="grid">
+    <div class="card">
+      <label data-i18n="game_title_lbl">عنوان بازی</label><input id="gameTitle" value="NIGHT SHIFT">
+      <label data-i18n="start_btn_lbl">متن دکمه شروع</label><input id="startText" value="NEW GAME">
+      <label data-i18n="menu_bg_lbl">تصویر پس‌زمینه منو</label><input type="file" accept="image/*" id="menuBg">
+      <label data-i18n="menu_vid_lbl">ویدیوی پس‌زمینه منو (اختیاری - جایگزین عکس می‌شود)</label><input type="file" accept="video/*" id="menuVideo">
+      <button type="button" class="small" onclick="state.menuVideo='';save()" style="margin-top:5px" data-i18n="remove_video">حذف ویدیوی منو</button>
+      <label data-i18n="menu_fx_lbl">افکت منو</label>
+      <select id="menuFx">
+        <option value="none">بدون افکت</option>
+        <option value="pulse">گلیچ متناوب</option>
+        <option value="scan">خطوط اسکن</option>
+        <option value="flicker">چشمک نور</option>
+        <option value="classic">نور و نویز کلاسیک</option>
+        <option value="snow">افکت برفکی کلاسیک FNAF</option>
+      </select>
+      <label><input id="menuStaticSnow" type="checkbox" style="width:auto"> <span data-i18n="enable_snow_menu">فعال‌سازی افکت برفکی کلاسیک روی پس‌زمینه منو</span></label>
+      <label><input id="customBgStaticSnow" type="checkbox" style="width:auto"> <span data-i18n="enable_snow_bg">فعال‌سازی افکت برفکی کلاسیک روی تصویر آپلودشده</span></label>
+      <h3 style="margin-top:16px" data-i18n="corner_link_head">لینک گوشه‌ی منو</h3>
+      <label data-i18n="corner_link_img">تصویر آیکون لینک</label><input id="menuLinkImg" type="file" accept="image/*">
+      <label data-i18n="corner_link_url">آدرس لینک مجاز</label><input id="menuLinkUrl" type="url" placeholder="https://www.youtube.com/..." dir="ltr">
+      <p class="small" data-i18n="allowed_links_hint">فقط لینک‌های YouTube، Aparat، Rubika، Bale، Telegram و Game Jolt پذیرفته می‌شوند.</p>
+      <button onclick="updateMenuPreview()" data-i18n="apply_settings">اعمال تنظیمات</button>
+    </div>
+    <div class="card">
+      <h3 data-i18n="menu_preview_head">پیش‌نمایش منو</h3>
+      <div class="menu-screen classic-menu" id="menuPreview">
+        <video id="menuPreviewVideo" class="menu-bg-video hidden" autoplay loop muted playsinline></video>
+        <div id="menuPreviewSnow" class="fnaf-static-snow hidden"></div>
+        <div class="classic-menu-inner">
+          <h2 id="menuPreviewTitle">NIGHT SHIFT</h2>
+          <div class="classic-menu-options">
+            <button>NEW GAME</button>
+            <button>CONTINUE</button>
+            <button>SETTINGS</button>
+            <button>EXIT</button>
+          </div>
+          <div class="menu-version">© NightShift Engine</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFICE -->
+<section id="office" class="page">
+  <div class="head"><h1 data-i18n="office_head">ویرایشگر آفیس</h1></div>
+  <div class="grid">
+    <div class="card">
+      <label data-i18n="office_name_lbl">نام آفیس</label><input id="officeName" value="دفتر نگهبانی">
+      <label data-i18n="office_bg_lbl">تصویر پس‌زمینه آفیس (حالت عادی)</label><input id="officeBg" type="file" accept="image/*">
+      <label data-i18n="look_speed_lbl">حساسیت حرکت دید</label><input id="lookSpeed" type="range" min="1" max="10" value="5">
+      <label><span data-i18n="office_dark_lbl">تاریکی کلی آفیس:</span> <b id="officeDarknessLabel">۲۸٪</b></label><input id="officeDarkness" type="range" min="0" max="70" value="28">
+      <hr>
+      <h3 data-i18n="office_light_head">نورپردازی و اتمسفر آفیس</h3>
+      <label><input id="officeFlicker" type="checkbox" style="width:auto"> <span data-i18n="office_flicker_lbl">خاموش و روشن شدن تصادفی نور آفیس</span></label>
+      <label data-i18n="flicker_interval_lbl">فاصله‌ی اتفاق‌ها (ثانیه)</label>
+      <div class="row"><input id="flickerMin" type="number" min="5" max="120" value="12" placeholder="حداقل"><input id="flickerMax" type="number" min="6" max="180" value="28" placeholder="حداکثر"></div>
+      <label data-i18n="flicker_pulses_lbl">تعداد چشمک در هر اتفاق</label><input id="flickerPulses" type="range" min="1" max="3" value="2">
+      <label><input id="officeDust" type="checkbox" style="width:auto"> <span data-i18n="office_dust_lbl">افزودن گرد و خاک خیلی ریز</span></label>
+      <label data-i18n="dust_density_lbl">تراکم گرد و خاک</label><input id="dustDensity" type="range" min="4" max="28" value="12">
+    </div>
+    <div class="card">
+      <h3 data-i18n="office_preview_head">پیش‌نمایش آفیس</h3>
+      <div id="officePreview" class="office-preview"></div>
+      <p class="muted" style="margin-top:10px" data-i18n="office_hint">در وسط آفیس علامت 「   」 برای زدن چراغ‌قوه قرار دارد و در بازی با کشیدن انگشت یا موس می‌توانید به چپ و راست نگاه کنید.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CAMERAS -->
+<section id="cameras" class="page">
+  <div class="head"><h1 data-i18n="cams_head">ویرایشگر دوربین‌ها</h1><button class="primary" onclick="addCamera()" data-i18n="add_cam_btn">＋ افزودن دوربین</button></div>
+  <div class="card">
+    <div class="grid">
+      <div>
+        <label data-i18n="cam_name_lbl">نام دوربین</label><input id="camName" placeholder="مثلاً CAM 01">
+        <label data-i18n="cam_desc_lbl">توضیحات / مکان</label><input id="camDesc" placeholder="راهروی غربی">
+        <label data-i18n="cam_base_lbl">تصویر اصلی دوربین</label><input type="file" id="camBase" accept="image/*">
+        <p class="muted" data-i18n="cam_multi_hint">بعد از ساخت دوربین، می‌توانی هر تعداد فایل و عکس جایگزین که بخواهی به آن اضافه کنی.</p>
+        <button class="primary" onclick="addCamera()" data-i18n="save_cam_btn">ذخیره دوربین</button>
+      </div>
+      <div>
+        <h3 data-i18n="built_cams_head">دوربین‌های ساخته‌شده</h3>
+        <div id="cameraList"></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <h3 data-i18n="musicbox_cam_head">دوربین موزیک‌باکس</h3>
+    <select id="musicCam" onchange="state.musicCam=this.value;save()"><option value="">هنوز دوربینی نساخته‌ای</option></select>
+    <label><span data-i18n="cam_glitch_lbl">شدت گلیچ دوربین‌ها:</span> <b id="glitchLabel">۳۵٪</b></label><input id="glitchLevel" type="range" min="0" max="100" value="35">
+  </div>
+</section>
+
+<!-- CAMERA FX -->
+<section id="cameraFx" class="page">
+  <div class="head"><h1 data-i18n="camfx_head">افکت‌های دوربین</h1><span class="muted" data-i18n="camfx_sub">تنظیمات این بخش فقط روی تصویر دوربین‌ها اعمال می‌شود.</span></div>
+  <div class="grid">
+    <div class="card">
+      <h3 data-i18n="cam_style_head">استایل تصویر دوربین</h3>
+      <label data-i18n="cam_mode_lbl">حالت تصویر</label>
+      <select id="cameraStyle">
+        <option value="classic">Classic FNAF CCTV</option>
+        <option value="clean">تصویر تمیز</option>
+        <option value="heavy">نویز و اختلال شدید</option>
+      </select>
+      <h3 style="margin-top:12px" data-i18n="glitch_noise_head">گلیچ و نویز</h3>
+      <label><span data-i18n="glitch_amt_lbl">شدت گلیچ:</span> <b id="camGlitchLabel">۳۵٪</b></label><input id="camGlitch" type="range" min="0" max="100" value="35">
+      <label><span data-i18n="noise_amt_lbl">نویز تصویر:</span> <b id="camNoiseLabel">۲۵٪</b></label><input id="camNoise" type="range" min="0" max="100" value="25">
+      <label><span data-i18n="scan_amt_lbl">شدت خطوط اسکن</span></label><input id="camScan" type="range" min="0" max="100" value="35">
+      <label><input id="camColorShift" type="checkbox" checked style="width:auto"> <span data-i18n="color_shift_lbl">انحراف رنگی قرمز/آبی</span></label>
+      <label><input id="camStatic" type="checkbox" checked style="width:auto"> <span data-i18n="cam_static_lbl">پرش و اختلال کوتاه تصویر</span></label>
+      <hr>
+      <h3>گلیچ هنگام حرکت ربات در دوربین</h3>
+      <label>مدت زمان گلیچ حرکت (میلی‌ثانیه):</label>
+      <input id="camMoveGlitchMs" type="number" min="150" max="3000" value="650">
+      <label>عکس جایگزین گلیچ حرکت (اختیاری - اگر خالی باشد همان نویز و گلیچ نشان داده می‌شود):</label>
+      <input id="camMoveGlitchImg" type="file" accept="image/*">
+      <button type="button" class="small" onclick="state.camMoveGlitchImg='';save()" style="margin-top:4px">حذف عکس گلیچ</button>
+    </div>
+    <div class="card">
+      <h3 data-i18n="fx_preview_head">پیش‌نمایش افکت</h3>
+      <div class="cam-feed classic-camera glitch" id="camFxPreview" style="height:230px"><span class="cam-label">CAM PREVIEW</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CHARACTERS (ANIMATRONICS) -->
+<section id="characters" class="page">
+  <div class="head"><h1 data-i18n="chars_head">انیماترونیک‌ها (عادی و فانتوم)</h1></div>
+  <div class="card">
+    <div class="grid">
+      <div>
+        <label data-i18n="char_name_lbl">نام ربات</label><input id="charName" placeholder="مثلاً Freddy یا Phantom Foxy">
+        <label data-i18n="char_type_lbl">نوع ربات</label>
+        <select id="charType" onchange="toggleCharTypeFields()">
+          <option value="normal">ربات عادی (در دوربین‌ها حرکت می‌کند و به آفیس می‌آید)</option>
+          <option value="phantom">فانتوم (مثل FNAF 3 - در دوربین‌ها نمی‌آید، مستقیم در آفیس ظاهر می‌شود)</option>
+        </select>
+
+        <!-- Normal Animatronic Fields -->
+        <div id="normalCharFields">
+          <label data-i18n="char_office_img_lbl">عکس ربات هنگام ورود به آفیس (اختیاری - می‌تواند چند فایل باشد)</label>
+          <input id="charOfficeImgs" type="file" accept="image/*" multiple>
+          <label data-i18n="char_office_snd_lbl">صدای ربات هنگام ورود به آفیس (اختیاری)</label>
+          <input id="charOfficeSound" type="file" accept="audio/*">
+          <label data-i18n="char_repel_lbl">با چه چیزی از آفیس می‌رود؟</label>
+          <select id="charRepel">
+            <option value="mask">با گذاشتن ماسک</option>
+            <option value="audio">با پخش صدا در دوربین مجاور</option>
+            <option value="flashlight">با زدن چراغ‌قوه</option>
+          </select>
+          <label data-i18n="char_grace_lbl">مهلت واکنش پلیر تا جامپ‌اسکر (چند ثانیه؟)</label>
+          <input id="charGraceSec" type="number" min="1" max="30" value="4">
+          <label>رفتار هنگام نگاه کردن در دوربین (مثل فاکسی):</label>
+          <select id="charCamWatchMode">
+            <option value="none">عادی (تاثیری ندارد)</option>
+            <option value="retreat">با نگاه کردن در دوربین، یک فیز (مرحله) عقب‌تر می‌رود</option>
+            <option value="leave">با نگاه کردن در دوربین، سریع به نقطه شروع برمی‌گردد</option>
+          </select>
+        </div>
+
+        <!-- Phantom Animatronic Fields -->
+        <div id="phantomCharFields" class="hidden">
+          <label data-i18n="phantom_style_lbl">نوع رفتار فانتوم (پلیر انتخاب می‌کند)</label>
+          <select id="phantomBehavior">
+            <option value="monitor">مثل گلدن فردی / فانتوم فردی: نباید به او نگاه کنیم (باید مانیتور را بالا بدهیم تا برود)</option>
+            <option value="flashlight">باید به او چراغ‌قوه بزنیم تا کم‌رنگ شود و برود</option>
+          </select>
+          <label data-i18n="phantom_img_lbl">عکس فانتوم در آفیس (فقط عکس خود فانتوم خالی)</label>
+          <input id="charPhantomImg" type="file" accept="image/*">
+          <label data-i18n="phantom_appear_lbl">هر چند ثانیه احتمال ظاهر شدن در آفیس دارد؟</label>
+          <input id="phantomInterval" type="number" min="5" max="120" value="18">
+          <label data-i18n="phantom_grace_lbl">مهلت واکنش تا جامپ‌اسکر/حمله فانتوم (ثانیه)</label>
+          <input id="phantomGraceSec" type="number" min="1" max="20" value="3">
+        </div>
+
+        <!-- Jumpscare Fields (Common) -->
+        <hr>
+        <label data-i18n="js_frames_lbl">فریم‌های جامپ‌اسکر ربات (می‌توانید چند عکس هم‌زمان انتخاب کنید)</label>
+        <input id="charJsFrames" type="file" accept="image/*" multiple>
+        <label data-i18n="js_sound_lbl">صدای جامپ‌اسکر ربات</label>
+        <input id="charJsSound" type="file" accept="audio/*">
+        <label data-i18n="char_speed_lbl">سرعت حرکت پایه (ثانیه)</label>
+        <input id="charSpeed" type="number" min="2" max="90" value="10">
+        <button class="primary" onclick="addCharacter()" style="margin-top:12px" data-i18n="add_char_btn">＋ افزودن انیماترونیک</button>
+      </div>
+
+      <div>
+        <h3 data-i18n="chars_list_head">فهرست انیماترونیک‌ها</h3>
+        <div id="characterList"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGIC / MOVEMENT ROUTE BUILDER -->
+<section id="logic" class="page">
+  <div class="head"><h1 data-i18n="logic_head">مسیر حرکت مرحله‌به‌مرحله ربات‌ها</h1></div>
+  <div class="card">
+    <p class="muted" data-i18n="logic_desc">ربات عادی را انتخاب کن، دوربین شروع (اصلی) را مشخص کن و با دکمه «＋ افزودن گام بعدی»، دوربین‌های بعدی و عکس جایگزین هر دوربین را به ترتیب بچین تا وقتی به آفیس برسد!</p>
+    <div class="grid">
+      <div>
+        <label data-i18n="select_bot_lbl">۱. انتخاب ربات عادی</label>
+        <select id="routeChar" onchange="loadCharacterRouteEditor()"></select>
+
+        <label data-i18n="start_cam_lbl">۲. دوربین اصلی (نقطه شروع ربات)</label>
+        <select id="routeStartCam"></select>
+
+        <label data-i18n="start_cam_img_lbl">عکس دوربین در نقطه شروع</label>
+        <select id="routeStartImg"><option value="base">تصویر اصلی دوربین</option></select>
+
+        <div style="margin:14px 0;display:flex;justify-content:space-between;align-items:center">
+          <strong data-i18n="steps_head">۳. مراحل حرکت بعدی به دوربین‌های دیگر:</strong>
+          <button type="button" class="primary" onclick="addRouteStepUI()" data-i18n="add_step_btn">＋ افزودن حرکت بعدی</button>
+        </div>
+
+        <div id="routeStepsContainer"></div>
+
+        <div class="item" style="margin-top:12px;border-color:#2b9c8c">
+          <strong data-i18n="office_arrival_head">۴. پایان مسیر: ورود به آفیس</strong>
+          <p class="small" data-i18n="office_arrival_desc">پس از آخرین گام، ربات وارد آفیس می‌شود و تا زمانی که با روش انتخاب‌شده (ماسک / صدا / چراغ‌قوه) دفع نشود، پس از ثانیه‌ی تعیین‌شده جامپ‌اسکر می‌زند.</p>
+          <div class="row">
+            <div>
+              <label data-i18n="repel_override_lbl">روش دفع در آفیس</label>
+              <select id="routeRepelMode">
+                <option value="mask">گذاشتن ماسک</option>
+                <option value="audio">پخش صدا در دوربین</option>
+                <option value="flashlight">زدن چراغ‌قوه</option>
+              </select>
+            </div>
+            <div>
+              <label data-i18n="js_delay_lbl">ثانیه تا جامپ‌اسکر در آفیس</label>
+              <input id="routeJsDelay" type="number" min="1" max="30" value="4">
+            </div>
+          </div>
+        </div>
+
+        <button class="primary" onclick="saveCharacterRoute()" style="margin-top:10px;width:100%" data-i18n="save_route_btn">💾 ذخیره مسیر حرکت این ربات</button>
+      </div>
+
+      <div>
+        <h3 data-i18n="saved_routes_head">مسیرهای ثبت‌شده ربات‌ها</h3>
+        <div id="ruleList"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NIGHTS, CUTSCENES & GAME OVER -->
+<section id="nights" class="page">
+  <div class="head"><h1 data-i18n="nights_head">شب‌ها، روزنامه، کاتسین و صفحه گیم‌اور</h1></div>
+  <div class="grid">
+    <div class="card">
+      <h3 data-i18n="night_settings_head">تنظیمات شب و ساعت پایان</h3>
+      <label data-i18n="night_num_lbl">شماره شب فعلی (مثلاً Night 1)</label>
+      <input id="nightLabel" value="Night 1">
+      <label data-i18n="end_hour_lbl">زنده ماندن تا ساعت چند؟ (مثلاً 6 AM)</label>
+      <select id="nightEndHour">
+        <option value="6">6 AM (۶ ساعت)</option>
+        <option value="5">5 AM (۵ ساعت)</option>
+        <option value="7">7 AM (۷ ساعت)</option>
+      </select>
+      <label data-i18n="sec_per_hour_lbl">مدت زمان هر ساعت بازی (به ثانیه - پیش‌فرض ۶۰ ثانیه)</label>
+      <input id="secPerHour" type="number" min="10" max="300" value="60">
+      <hr>
+      <h3 data-i18n="multi_nights_head">مدیریت شب‌ها و کاتسین اختصاصی هر شب</h3>
+      <p class="small" data-i18n="multi_nights_desc">هر شب را اضافه کن، برایش کاتسین اختصاصی (عکس یا ویدیو) انتخاب کن و با زدن روی هر شب، آن را به عنوان شب فعال انتخاب کن.</p>
+      <div class="row">
+        <input id="newNightNameInput" placeholder="مثلاً Night 2 یا شب دوم">
+        <input id="newNightEndHourInput" type="number" min="1" max="12" value="6" style="max-width:110px">
+      </div>
+      <label data-i18n="new_night_cutscene_lbl">کاتسین اختصاصی این شب (عکس یا ویدیو - اختیاری)</label>
+      <input id="newNightCutsceneInput" type="file" accept="image/*,video/*">
+      <button type="button" class="primary" onclick="addCustomNight()" style="margin-top:8px" data-i18n="add_night_btn">＋ افزودن شب با کاتسین</button>
+      <div id="customNightsList" style="margin-top:12px"></div>
+      <hr>
+      <h3 data-i18n="newgame_intro_head">روزنامه و کاتسین شروع (New Game)</h3>
+      <label data-i18n="newspaper_img_lbl">تصویر روزنامه هنگام زدن New Game (اختیاری)</label>
+      <input id="newspaperImg" type="file" accept="image/*">
+      <button type="button" class="small" onclick="state.newspaperImg='';save()" style="margin-top:4px" data-i18n="clear_item">حذف روزنامه</button>
+      <label data-i18n="intro_cutscene_lbl">کاتسین بعد از روزنامه / شروع بازی (عکس یا ویدیو - اختیاری)</label>
+      <input id="introCutscene" type="file" accept="image/*,video/*">
+      <button type="button" class="small" onclick="state.introCutscene='';state.introCutsceneType='';save()" style="margin-top:4px" data-i18n="clear_item">حذف کاتسین شروع</button>
+    </div>
+
+    <div class="card">
+      <h3 data-i18n="post_night_head">کاتسین پایان شب و صفحه گیم‌اور</h3>
+      <label data-i18n="win_cutscene_lbl">کاتسین پیش‌فرض بعد از تمام شدن شب (عکس یا ویدیو - اختیاری)</label>
+      <input id="winCutscene" type="file" accept="image/*,video/*">
+      <button type="button" class="small" onclick="state.winCutscene='';state.winCutsceneType='';save()" style="margin-top:4px" data-i18n="clear_item">حذف کاتسین پایان شب</button>
+      <hr>
+      <h3 data-i18n="gameover_head">تنظیمات صفحه Game Over</h3>
+      <label data-i18n="gameover_bg_lbl">تصویر پس‌زمینه صفحه Game Over</label>
+      <input id="gameOverImg" type="file" accept="image/*">
+      <label data-i18n="gameover_title_lbl">تیتر صفحه Game Over</label>
+      <input id="gameOverTitle" value="GAME OVER">
+      <label data-i18n="gameover_text_lbl">متن دلخواه صفحه Game Over</label>
+      <textarea id="gameOverText" rows="3" placeholder="متنی که بعد از باخت به پلیر نشان داده می‌شود...">You didn't survive the night...</textarea>
+    </div>
+  </div>
+</section>
+
+<!-- CONTROLS, SOUNDS & FONT -->
+<section id="controls" class="page">
+  <div class="head"><h1 data-i18n="controls_head">کنترل‌ها، مکانیزم‌ها، صداها و فونت</h1></div>
+  <div class="grid">
+    <div class="card">
+      <h3 data-i18n="ctrl_imgs_head">تصاویر دکمه‌ها و نمای ماسک</h3>
+      <label data-i18n="mask_view_lbl">تصویر نمای ماسک (وقتی ماسک روی صورت است)</label>
+      <input id="maskImg" type="file" accept="image/*"><img id="maskPreview" class="preview" alt="پیش‌نمایش ماسک">
+
+      <label data-i18n="mask_btn_img_lbl">تصویر دکمه ماسک (اختیاری)</label>
+      <input id="maskBtnImg" type="file" accept="image/*">
+
+      <label data-i18n="cam_btn_img_lbl">تصویر دکمه باز کردن دوربین (اختیاری)</label>
+      <input id="camBtnImg" type="file" accept="image/*">
+
+      <label data-i18n="cam_close_btn_img_lbl">تصویر دکمه بستن دوربین (اختیاری)</label>
+      <input id="camCloseBtnImg" type="file" accept="image/*">
+
+      <label data-i18n="audio_btn_img_lbl">تصویر دکمه پخش صدا در دوربین‌ها (اختیاری)</label>
+      <input id="audioBtnImg" type="file" accept="image/*">
+      <p class="small" data-i18n="flash_bracket_note">نکته: چراغ‌قوه دکمه پایین صفحه ندارد و در جلوی آفیس به شکل 「   」 نمایش داده می‌شود که با لمس/کلیک روشن می‌شود.</p>
+    </div>
+
+    <div class="card">
+      <h3 data-i18n="mech_keys_head">مکانیزم صدا در دوربین، کلیدهای کیبورد و راهنمای گوشه</h3>
+      <label data-i18n="ctrl_input_mode_lbl">حالت کنترل بازی (دکمه‌های لمسی/آیکون یا فقط کیبورد)</label>
+      <select id="controlInputMode">
+        <option value="buttons">نمایش دکمه‌ها و آیکون‌ها روی صفحه (لمسی / دسکتاپ)</option>
+        <option value="keyboard">فقط کیبورد (حذف تمام دکمه‌ها و آیکون‌های روی صفحه)</option>
+      </select>
+      <p class="small" data-i18n="ctrl_input_mode_hint">اگر حالت «فقط کیبورد» را انتخاب کنی، تمام آیکون‌های مانیتور، ماسک و چراغ‌قوه از روی صفحه حذف می‌شوند و بازی با کلیدهای کیبورد کار می‌کند.</p>
+      <hr>
+      <label><input id="showMask" type="checkbox" checked style="width:auto"> <span data-i18n="show_mask_lbl">نمایش دکمه ماسک</span></label>
+      <label><input id="showAudioLure" type="checkbox" checked style="width:auto"> <span data-i18n="show_audio_lure_lbl">نمایش دکمه پخش صدا در دوربین‌ها</span></label>
+      <label data-i18n="audio_lure_cams_lbl">انتخاب دوربین‌هایی که دکمه پخش صدا در آن‌ها فعال است:</label>
+      <div id="audioLureCamCheckboxes" class="item" style="max-height:130px;overflow:auto"></div>
+
+      <hr>
+      <h3 data-i18n="keyboard_binds_head">کلیدهای کیبورد (اختیاری برای نسخه دسکتاپ)</h3>
+      <div class="row">
+        <div><label data-i18n="key_mask_lbl">کلید ماسک</label><input id="keyMask" maxlength="1" value="m" dir="ltr"></div>
+        <div><label data-i18n="key_cam_lbl">کلید دوربین</label><input id="keyCam" maxlength="1" value="c" dir="ltr"></div>
+        <div><label data-i18n="key_flash_lbl">کلید چراغ‌قوه</label><input id="keyFlash" maxlength="1" value="f" dir="ltr"></div>
+      </div>
+
+      <hr>
+      <h3 data-i18n="corner_hint_head">متن راهنمای کوچک گوشه صفحه (مثلاً راهنمای کلیدها)</h3>
+      <label data-i18n="corner_hint_text_lbl">متن راهنما</label>
+      <input id="cornerHintText" placeholder="مثلاً: کلید M ماسک | کلید C دوربین | کلید F چراغ‌قوه">
+      <div class="row">
+        <div>
+          <label data-i18n="corner_hint_pos_lbl">موقعیت در صفحه</label>
+          <select id="cornerHintPos">
+            <option value="bottom-right">پایین راست</option>
+            <option value="bottom-left">پایین چپ</option>
+            <option value="top-right">بالا راست</option>
+            <option value="top-left">بالا چپ</option>
+          </select>
+        </div>
+        <div>
+          <label data-i18n="corner_hint_hide_lbl">غیب شدن بعد از چند ثانیه؟ (۰ = همیشه بماند)</label>
+          <input id="cornerHintDuration" type="number" min="0" max="120" value="8">
+        </div>
+      </div>
+
+      <label data-i18n="font_lbl">فونت نوشته‌ها</label>
+      <select id="fontChoice">
+        <option value="Vazirmatn">Vazirmatn – فارسی</option>
+        <option value="Tahoma">Tahoma – فارسی</option>
+        <option value="Arial">Arial – فارسی</option>
+        <option value="sans-serif">Sans-serif</option>
+        <option value="Georgia">Georgia</option>
+        <option value="Courier New">Courier New</option>
+        <option value="Orbitron">Orbitron – دیجیتال</option>
+        <option value="Impact">Impact – کلاسیک</option>
+      </select>
+    </div>
+
+    <div class="card">
+      <h3 data-i18n="sounds_head">صداها و موسیقی‌های بازی</h3>
+      <label data-i18n="snd_menu_music">موسیقی منوی اصلی (با شروع بازی قطع می‌شود)</label><input id="menuMusicFile" type="file" accept="audio/*">
+      <label data-i18n="snd_menu_click">صدای کلیک روی دکمه‌های منو</label><input id="menuClickFile" type="file" accept="audio/*">
+      <label data-i18n="snd_office_music">صدای محیط آفیس (با باز شدن دوربین هم‌زمان پخش می‌ماند)</label><input id="officeMusicFile" type="file" accept="audio/*">
+      <label data-i18n="snd_cam_music">صدای عمومی دوربین‌ها</label><input id="cameraMusicFile" type="file" accept="audio/*">
+      <label data-i18n="snd_cam_toggle">صدای باز و بسته کردن دوربین (مانیتور)</label><input id="camToggleFile" type="file" accept="audio/*">
+      <label data-i18n="snd_mask_toggle">صدای گذاشتن و برداشتن ماسک</label><input id="maskToggleFile" type="file" accept="audio/*">
+      <label data-i18n="snd_mask_loop">صدای تنفس/محیط هنگام بودن ماسک</label><input id="maskMusicFile" type="file" accept="audio/*">
+      <label data-i18n="snd_flash_toggle">صدای روشن و خاموش کردن چراغ‌قوه</label><input id="flashToggleFile" type="file" accept="audio/*">
+      <label data-i18n="snd_audio_lure">صدای پخش‌شده توسط دکمه صدا در دوربین‌ها (برای فریب ربات)</label><input id="audioLureFile" type="file" accept="audio/*">
+    </div>
+  </div>
+</section>
+
+<!-- EXPORT -->
+<section id="export" class="page">
+  <div class="head"><h1 data-i18n="export_head">خروجی نهایی بازی</h1></div>
+  <div class="card">
+    <h3 data-i18n="build_playable_head">ساخت فایل قابل اجرا</h3>
+    <p class="muted" data-i18n="build_playable_desc">از پروژه‌ی فعلی یک فایل HTML مستقل ساخته می‌شود که تمام تنظیمات، صداها، دوربین‌ها، انیماترونیک‌ها، فانتوم‌ها، کاتسین‌ها و صفحه گیم‌اور را دارد.</p>
+    <div class="grid">
+      <div>
+        <label data-i18n="export_orient_lbl">جهت صفحه‌ی خروجی</label>
+        <select id="exportOrientation">
+          <option value="portrait">عمودی (۹:۱۶)</option>
+          <option value="landscape">افقی (۱۶:۹)</option>
+        </select>
+      </div>
+    </div>
+    <div class="row">
+      <button class="primary" onclick="exportPlayableGame()" data-i18n="export_html_btn">ساخت و دریافت بازی نهایی</button>
+      <button onclick="saveProjectFile()" data-i18n="save_json_btn">ذخیره فایل پروژه (JSON)</button>
+      <button onclick="saveToProjects()" data-i18n="save_my_proj_btn">ذخیره در پروژه‌های من</button>
+    </div>
+    <p class="small" id="exportStatus" data-i18n="export_hint">پیشنهاد: قبل از خروجی گرفتن، پروژه را ذخیره و یک بار در بخش تست بازی امتحان کن.</p>
+  </div>
+</section>
+
+<!-- TEST GAME -->
+<section id="test" class="page">
+  <div class="head"><h1 data-i18n="test_head">تست بازی</h1><span class="muted" data-i18n="test_sub">بازی از منو آغاز می‌شود</span></div>
+  <div class="game-shell" id="gameShell">
+    <div class="engine-watermark">MADE WITH NIGHT SHIFT ENGINE</div>
+
+    <!-- Office Scene -->
+    <div class="scene" id="scene">
+      <div id="officeSnow" class="fnaf-static-snow hidden"></div>
+      <div id="officeAnimLayer"></div>
+      <div id="phantomOfficeLayer"></div>
+      <div class="office-atmosphere" id="officeAtmosphere"></div>
+      <div class="scene-title" id="sceneTitle">دفتر نگهبانی</div>
+    </div>
+
+    <!-- Special Bracket Flashlight Button 「   」 in front of Office -->
+    <button id="flashZoneBtn" class="hidden" onclick="flashlight()" title="Flashlight"></button>
+
+    <!-- Corner Helper Text Box -->
+    <div id="cornerHintBox" class="corner-hint-box bottom-right hidden"></div>
+
+    <!-- Mask Overlay -->
+    <div class="mask-overlay" id="maskOverlay">
+      <button class="mask-close" id="maskCloseBtn" onclick="toggleMask()">بستن ماسک ✕</button>
+    </div>
+
+    <!-- HUD -->
+    <div class="hud">
+      <span id="nightClock">12 AM</span>
+      <span id="gameLoc">OFFICE</span>
+    </div>
+
+    <!-- Bottom Controls (Monitor & Mask only; Flashlight is 「   」 in front of office) -->
+    <div class="game-controls hidden" id="gameControls">
+      <button id="monitorBtn" onclick="toggleMonitor()">باز کردن مانیتور</button>
+      <button id="maskBtn" onclick="toggleMask()">ماسک</button>
+    </div>
+
+    <!-- Monitor / Camera System -->
+    <div class="monitor" id="monitor">
+      <div class="monitor-top">
+        <strong>CAMERA SYSTEM</strong>
+        <button id="closeMonitorBtn" onclick="toggleMonitor()">بستن مانیتور ✕</button>
+      </div>
+      <div class="cam-layout">
+        <div>
+          <div class="cam-feed classic-camera" id="camFeed">
+            <div id="camMoveGlitchOverlay" class="cam-move-glitch"></div>
+            <span class="cam-label" id="camFeedLabel">دوربینی انتخاب نشده</span>
+          </div>
+          <div class="monitor-actions">
+            <button id="audioLureBtn" onclick="triggerCameraAudioLure()" data-i18n="play_audio_btn">🔊 پخش صدا در دوربین</button>
+            <button id="musicBoxBtn" onclick="goMusicBox()" data-i18n="musicbox_btn">موزیک‌باکس</button>
+          </div>
+        </div>
+        <div class="cam-list" id="gameCamList"></div>
+      </div>
+    </div>
+
+    <!-- Main Menu Screen -->
+    <div class="menu-screen classic-menu" id="startScreen">
+      <video id="menuBgVideoEl" class="menu-bg-video hidden" autoplay loop muted playsinline></video>
+      <div id="menuStaticSnowEl" class="fnaf-static-snow hidden"></div>
+      <a id="menuCornerLink" class="menu-corner-link hidden" target="_blank" rel="noopener"><img id="menuCornerImage" alt="لینک"></a>
+      <div class="classic-menu-inner">
+        <h2 id="startTitle">NIGHT SHIFT</h2>
+        <div class="classic-menu-options">
+          <button id="startButton" onclick="playMenuClick();startGame(false)">NEW GAME</button>
+          <button id="continueButton" onclick="playMenuClick();startGame(true)">CONTINUE</button>
+          <button onclick="playMenuClick();openGameSettings()">SETTINGS</button>
+          <button onclick="playMenuClick();exitToBuilder()">EXIT</button>
+        </div>
+        <div class="menu-version">NightShift Engine · 1.0</div>
+      </div>
+      <div class="menu-settings" id="gameSettings">
+        <h3>SETTINGS</h3>
+        <label>روشنایی صفحه</label><input id="settingBrightness" type="range" min="50" max="150" value="100">
+        <label>شدت گلیچ دوربین</label><input id="settingGlitch" type="range" min="0" max="100" value="35">
+        <label><input id="settingReducedMotion" type="checkbox" style="width:auto"> کاهش لرزش و افکت‌های متحرک</label>
+        <button onclick="playMenuClick();closeGameSettings()">BACK</button>
+      </div>
+    </div>
+
+    <!-- Night Intro Screen (e.g. Night 1 - Survive until 6 AM) -->
+    <div id="nightIntroOverlay" class="game-overlay-screen">
+      <div class="night-intro-text" id="nightIntroTitle">Night 1</div>
+      <div class="night-intro-sub" id="nightIntroSub">12:00 AM - 6:00 AM</div>
+    </div>
+
+    <!-- Newspaper / Intro Cutscene / Win Cutscene Overlay -->
+    <div id="mediaCutsceneOverlay" class="game-overlay-screen">
+      <img id="cutsceneImgEl" class="media-overlay-img hidden" alt="">
+      <video id="cutsceneVidEl" class="media-overlay-vid hidden" playsinline></video>
+      <button class="skip-overlay-btn" id="skipCutsceneBtn" onclick="skipCurrentCutscene()">ادامه / رد کردن ⏭</button>
+    </div>
+
+    <!-- Jumpscare Overlay -->
+    <div id="jumpscareOverlay" class="game-overlay-screen">
+      <img id="jumpscareImg" alt="Jumpscare">
+    </div>
+
+    <!-- Game Over Overlay -->
+    <div id="gameOverOverlay" class="game-overlay-screen">
+      <div class="gameover-box">
+        <h2 id="gameOverTitleEl">GAME OVER</h2>
+        <p id="gameOverTextEl">You didn't survive the night...</p>
+        <button class="primary" onclick="resetGame()" data-i18n="back_to_menu_btn">بازگشت به منو</button>
+      </div>
+    </div>
+
+  </div>
+  <div class="card" style="margin-top:12px">
+    <div class="row">
+      <button onclick="resetGame()" data-i18n="restart_btn">شروع دوباره</button>
+      <span class="small" id="gameStatus">برای شروع، دکمه منو را بزن.</span>
+      <span class="small" id="aiStatus">هوش مصنوعی: آماده</span>
+    </div>
+  </div>
+</section>
+</main>
+</div>
+
+<script>
+const state = {
+  lang: "fa",
+  cameras: [],
+  characters: [],
+  rules: [],
+  nights: [],
+  activeNightId: "",
+  musicCam: "",
+  menuBg: "",
+  menuVideo: "",
+  menuStaticSnow: false,
+  customBgStaticSnow: false,
+  officeBg: "",
+  maskImg: "",
+  maskBtnImg: "",
+  camBtnImg: "",
+  camCloseBtnImg: "",
+  audioBtnImg: "",
+  musicBtnImg: "",
+  resetBtnImg: "",
+  font: "Vazirmatn",
+  controlX: 50,
+  controlY: 5,
+  menuFx: "none",
+  glitch: 35,
+  showMask: true,
+  showAudioLure: true,
+  audioLureCams: [],
+  showMusic: false,
+  showReset: false,
+  title: "NIGHT SHIFT",
+  startText: "NEW GAME",
+  camMoveGlitchImg: "",
+  camMoveGlitchMs: 650,
+  menuMusic: "",
+  menuClickSound: "",
+  officeMusic: "",
+  cameraMusic: "",
+  camToggleSound: "",
+  maskToggleSound: "",
+  maskMusic: "",
+  flashToggleSound: "",
+  audioLureSound: "",
+  boxMusic: "",
+  officeFlicker: false,
+  flickerMin: 12,
+  flickerMax: 28,
+  flickerPulses: 2,
+  officeDust: false,
+  dustDensity: 12,
+  camNoise: 25,
+  camScan: 35,
+  camColorShift: true,
+  camStatic: true,
+  menuLinkImg: "",
+  menuLinkUrl: "",
+  cameraStyle: "classic",
+  officeDarkness: 28,
+  exportOrientation: "portrait",
+  nightLabel: "Night 1",
+  nightEndHour: 6,
+  secPerHour: 60,
+  newspaperImg: "",
+  introCutscene: "",
+  introCutsceneType: "",
+  winCutscene: "",
+  winCutsceneType: "",
+  gameOverImg: "",
+  gameOverTitle: "GAME OVER",
+  gameOverText: "You didn't survive the night...",
+  keyMask: "m",
+  keyCam: "c",
+  keyFlash: "f",
+  cornerHintText: "",
+  cornerHintPos: "bottom-right",
+  cornerHintDuration: 8,
+  controlInputMode: "buttons"
+};
+
+const I18N = {
+  fa: {
+    my_projects: "پروژه‌های من",
+    saved_projects_list_head: "فهرست پروژه‌های ذخیره‌شده",
+    projects_page_hint: "روی نام هر پروژه کلیک کن تا بلافاصله باز شود و در ادیتور و تست بازی بارگذاری گردد.",
+    nav_my_projects: "پروژه‌های من",
+    projects_desc: "پروژه‌ها روی همین مرورگر و همین دستگاه ذخیره می‌شوند.",
+    new_project: "＋ پروژه‌ی جدید",
+    import_project: "＋ افزودن پروژه",
+    continue_last: "ادامه‌ی آخرین پروژه",
+    transfer_hint: "برای انتقال پروژه به دستگاه دیگر، از بخش خروجی فایل JSON پروژه را ذخیره کن.",
+    nav_dashboard: "داشبورد",
+    nav_menu: "منوی بازی",
+    nav_office: "آفیس",
+    nav_cameras: "دوربین‌ها",
+    nav_camfx: "افکت دوربین",
+    nav_chars: "انیماترونیک‌ها",
+    nav_logic: "مسیر و حرکت ربات‌ها",
+    nav_nights: "شب‌ها، کاتسین و گیم‌اور",
+    nav_controls: "کنترل‌ها، صدا و فونت",
+    nav_export: "خروجی بازی",
+    nav_test: "تست بازی",
+    dash_title: "ساخت بازی ترسناک",
+    dash_sub: "پروژه در مرورگر ذخیره می‌شود",
+    quick_start: "شروع سریع",
+    quick_start_desc: "اول دوربین‌ها و عکس‌هایشان را بساز، بعد انیماترونیک‌ها، مسیر حرکت، صداها و شب‌ها را تنظیم کن.",
+    run_test: "اجرای تست بازی",
+    proj_struct: "ساختار پروژه",
+    tip_title: "راهنمای سریع",
+    tip_desc: "در منو، صدای منو پخش می‌شود و به محض زدن NEW GAME یا CONTINUE قطع شده و صفحه شروع شب نمایش داده می‌شود. در آفیس، با باز کردن مانیتور، صدای آفیس و صدای دوربین هم‌زمان پخش می‌شوند.",
+    menu_head: "منوی بازی و افکت‌ها",
+    game_title_lbl: "عنوان بازی",
+    start_btn_lbl: "متن دکمه شروع",
+    menu_bg_lbl: "تصویر پس‌زمینه منو",
+    menu_vid_lbl: "ویدیوی پس‌زمینه منو (اختیاری - جایگزین عکس می‌شود)",
+    remove_video: "حذف ویدیوی منو",
+    menu_fx_lbl: "افکت منو",
+    enable_snow_menu: "فعال‌سازی افکت برفکی کلاسیک روی پس‌زمینه منو",
+    enable_snow_bg: "فعال‌سازی افکت برفکی کلاسیک روی تصویر آپلودشده",
+    corner_link_head: "لینک گوشه‌ی منو",
+    corner_link_img: "تصویر آیکون لینک",
+    corner_link_url: "آدرس لینک مجاز",
+    allowed_links_hint: "فقط لینک‌های YouTube، Aparat، Rubika، Bale، Telegram و Game Jolt پذیرفته می‌شوند.",
+    apply_settings: "اعمال تنظیمات",
+    menu_preview_head: "پیش‌نمایش منو",
+    office_head: "ویرایشگر آفیس",
+    office_name_lbl: "نام آفیس",
+    office_bg_lbl: "تصویر پس‌زمینه آفیس (حالت عادی)",
+    look_speed_lbl: "حساسیت حرکت دید",
+    office_dark_lbl: "تاریکی کلی آفیس:",
+    office_light_head: "نورپردازی و اتمسفر آفیس",
+    office_flicker_lbl: "خاموش و روشن شدن تصادفی نور آفیس",
+    flicker_interval_lbl: "فاصله‌ی اتفاق‌ها (ثانیه)",
+    flicker_pulses_lbl: "تعداد چشمک در هر اتفاق",
+    office_dust_lbl: "افزودن گرد و خاک خیلی ریز",
+    dust_density_lbl: "تراکم گرد و خاک",
+    office_preview_head: "پیش‌نمایش آفیس",
+    office_hint: "در وسط آفیس علامت 「   」 برای زدن چراغ‌قوه قرار دارد و در بازی با کشیدن انگشت یا موس می‌توانید به چپ و راست نگاه کنید.",
+    cams_head: "ویرایشگر دوربین‌ها",
+    add_cam_btn: "＋ افزودن دوربین",
+    cam_name_lbl: "نام دوربین",
+    cam_desc_lbl: "توضیحات / مکان",
+    cam_base_lbl: "تصویر اصلی دوربین",
+    cam_multi_hint: "بعد از ساخت دوربین، می‌توانی هر تعداد فایل و عکس جایگزین که بخواهی به آن اضافه کنی.",
+    save_cam_btn: "ذخیره دوربین",
+    built_cams_head: "دوربین‌های ساخته‌شده",
+    musicbox_cam_head: "دوربین موزیک‌باکس",
+    cam_glitch_lbl: "شدت گلیچ دوربین‌ها:",
+    camfx_head: "افکت‌های دوربین",
+    camfx_sub: "تنظیمات این بخش فقط روی تصویر دوربین‌ها اعمال می‌شود.",
+    cam_style_head: "استایل تصویر دوربین",
+    cam_mode_lbl: "حالت تصویر",
+    glitch_noise_head: "گلیچ و نویز",
+    glitch_amt_lbl: "شدت گلیچ:",
+    noise_amt_lbl: "نویز تصویر:",
+    scan_amt_lbl: "شدت خطوط اسکن",
+    color_shift_lbl: "انحراف رنگی قرمز/آبی",
+    cam_static_lbl: "پرش و اختلال کوتاه تصویر",
+    fx_preview_head: "پیش‌نمایش افکت",
+    chars_head: "انیماترونیک‌ها (عادی و فانتوم)",
+    char_name_lbl: "نام ربات",
+    char_type_lbl: "نوع ربات",
+    char_office_img_lbl: "عکس ربات هنگام ورود به آفیس (اختیاری - می‌تواند چند فایل باشد)",
+    char_office_snd_lbl: "صدای ربات هنگام ورود به آفیس (اختیاری)",
+    char_repel_lbl: "با چه چیزی از آفیس می‌رود؟",
+    char_grace_lbl: "مهلت واکنش پلیر تا جامپ‌اسکر (چند ثانیه؟)",
+    phantom_style_lbl: "نوع رفتار فانتوم (پلیر انتخاب می‌کند)",
+    phantom_img_lbl: "عکس فانتوم در آفیس (فقط عکس خود فانتوم خالی)",
+    phantom_appear_lbl: "هر چند ثانیه احتمال ظاهر شدن در آفیس دارد؟",
+    phantom_grace_lbl: "مهلت واکنش تا جامپ‌اسکر/حمله فانتوم (ثانیه)",
+    js_frames_lbl: "فریم‌های جامپ‌اسکر ربات (می‌توانید چند عکس هم‌زمان انتخاب کنید)",
+    js_sound_lbl: "صدای جامپ‌اسکر ربات",
+    char_speed_lbl: "سرعت حرکت پایه (ثانیه)",
+    add_char_btn: "＋ افزودن انیماترونیک",
+    chars_list_head: "فهرست انیماترونیک‌ها",
+    logic_head: "مسیر حرکت مرحله‌به‌مرحله ربات‌ها",
+    logic_desc: "ربات عادی را انتخاب کن، دوربین شروع (اصلی) را مشخص کن و با دکمه «＋ افزودن حرکت بعدی»، دوربین‌های بعدی و عکس جایگزین هر دوربین را به ترتیب بچین تا وقتی به آفیس برسد!",
+    select_bot_lbl: "۱. انتخاب ربات عادی",
+    start_cam_lbl: "۲. دوربین اصلی (نقطه شروع ربات)",
+    start_cam_img_lbl: "عکس دوربین در نقطه شروع",
+    steps_head: "۳. مراحل حرکت بعدی به دوربین‌های دیگر:",
+    add_step_btn: "＋ افزودن حرکت بعدی",
+    office_arrival_head: "۴. پایان مسیر: ورود به آفیس",
+    office_arrival_desc: "پس از آخرین گام، ربات وارد آفیس می‌شود و تا زمانی که با روش انتخاب‌شده (ماسک / صدا / چراغ‌قوه) دفع نشود، پس از ثانیه‌ی تعیین‌شده جامپ‌اسکر می‌زند.",
+    repel_override_lbl: "روش دفع در آفیس",
+    js_delay_lbl: "ثانیه تا جامپ‌اسکر در آفیس",
+    save_route_btn: "💾 ذخیره مسیر حرکت این ربات",
+    saved_routes_head: "مسیرهای ثبت‌شده ربات‌ها",
+    nights_head: "شب‌ها، روزنامه، کاتسین و صفحه گیم‌اور",
+    night_settings_head: "تنظیمات شب و ساعت پایان",
+    night_num_lbl: "شماره شب فعلی (مثلاً Night 1)",
+    end_hour_lbl: "زنده ماندن تا ساعت چند؟ (مثلاً 6 AM)",
+    sec_per_hour_lbl: "مدت زمان هر ساعت بازی (به ثانیه - پیش‌فرض ۶۰ ثانیه)",
+    multi_nights_head: "مدیریت شب‌ها و کاتسین اختصاصی هر شب",
+    multi_nights_desc: "هر شب را اضافه کن، برایش کاتسین اختصاصی (عکس یا ویدیو) انتخاب کن و با زدن روی هر شب، آن را به عنوان شب فعال انتخاب کن.",
+    new_night_cutscene_lbl: "کاتسین اختصاصی این شب (عکس یا ویدیو - اختیاری)",
+    add_night_btn: "＋ افزودن شب با کاتسین",
+    newgame_intro_head: "روزنامه و کاتسین شروع (New Game)",
+    newspaper_img_lbl: "تصویر روزنامه هنگام زدن New Game (اختیاری)",
+    intro_cutscene_lbl: "کاتسین بعد از روزنامه / شروع بازی (عکس یا ویدیو - اختیاری)",
+    clear_item: "حذف فایل",
+    post_night_head: "کاتسین پایان شب و صفحه گیم‌اور",
+    win_cutscene_lbl: "کاتسین پیش‌فرض بعد از تمام شدن شب (عکس یا ویدیو - اختیاری)",
+    gameover_head: "تنظیمات صفحه Game Over",
+    gameover_bg_lbl: "تصویر پس‌زمینه صفحه Game Over",
+    gameover_title_lbl: "تیتر صفحه Game Over",
+    gameover_text_lbl: "متن دلخواه صفحه Game Over",
+    controls_head: "کنترل‌ها، مکانیزم‌ها، صداها و فونت",
+    ctrl_imgs_head: "تصاویر دکمه‌ها و نمای ماسک",
+    mask_view_lbl: "تصویر نمای ماسک (وقتی ماسک روی صورت است)",
+    mask_btn_img_lbl: "تصویر دکمه ماسک (اختیاری)",
+    cam_btn_img_lbl: "تصویر دکمه باز کردن دوربین (اختیاری)",
+    cam_close_btn_img_lbl: "تصویر دکمه بستن دوربین (اختیاری)",
+    audio_btn_img_lbl: "تصویر دکمه پخش صدا در دوربین‌ها (اختیاری)",
+    flash_bracket_note: "نکته: چراغ‌قوه دکمه پایین صفحه ندارد و در جلوی آفیس به شکل 「   」 نمایش داده می‌شود که با لمس/کلیک روشن می‌شود.",
+    mech_keys_head: "مکانیزم صدا در دوربین، کلیدهای کیبورد و راهنمای گوشه",
+    show_mask_lbl: "نمایش دکمه ماسک",
+    show_audio_lure_lbl: "نمایش دکمه پخش صدا در دوربین‌ها",
+    audio_lure_cams_lbl: "انتخاب دوربین‌هایی که دکمه پخش صدا در آن‌ها فعال است:",
+    keyboard_binds_head: "کلیدهای کیبورد (اختیاری برای نسخه دسکتاپ)",
+    key_mask_lbl: "کلید ماسک",
+    key_cam_lbl: "کلید دوربین",
+    key_flash_lbl: "کلید چراغ‌قوه",
+    corner_hint_head: "متن راهنمای کوچک گوشه صفحه (مثلاً راهنمای کلیدها)",
+    corner_hint_text_lbl: "متن راهنما",
+    corner_hint_pos_lbl: "موقعیت در صفحه",
+    corner_hint_hide_lbl: "غیب شدن بعد از چند ثانیه؟ (۰ = همیشه بماند)",
+    font_lbl: "فونت نوشته‌ها",
+    sounds_head: "صداها و موسیقی‌های بازی",
+    snd_menu_music: "موسیقی منوی اصلی (با شروع بازی قطع می‌شود)",
+    snd_menu_click: "صدای کلیک روی دکمه‌های منو",
+    snd_office_music: "صدای محیط آفیس (با باز شدن دوربین هم‌زمان پخش می‌ماند)",
+    snd_cam_music: "صدای عمومی دوربین‌ها",
+    snd_cam_toggle: "صدای باز و بسته کردن دوربین (مانیتور)",
+    snd_mask_toggle: "صدای گذاشتن و برداشتن ماسک",
+    snd_mask_loop: "صدای تنفس/محیط هنگام بودن ماسک",
+    snd_flash_toggle: "صدای روشن و خاموش کردن چراغ‌قوه",
+    snd_audio_lure: "صدای پخش‌شده توسط دکمه صدا در دوربین‌ها (برای فریب ربات)",
+    export_head: "خروجی نهایی بازی",
+    build_playable_head: "ساخت فایل قابل اجرا",
+    build_playable_desc: "از پروژه‌ی فعلی یک فایل HTML مستقل ساخته می‌شود که تمام تنظیمات، صداها، دوربین‌ها، انیماترونیک‌ها، فانتوم‌ها، کاتسین‌ها و صفحه گیم‌اور را دارد.",
+    export_orient_lbl: "جهت صفحه‌ی خروجی",
+    export_html_btn: "ساخت و دریافت بازی نهایی",
+    save_json_btn: "ذخیره فایل پروژه (JSON)",
+    save_my_proj_btn: "ذخیره در پروژه‌های من",
+    export_hint: "پیشنهاد: قبل از خروجی گرفتن، پروژه را ذخیره و یک بار در بخش تست بازی امتحان کن.",
+    test_head: "تست بازی",
+    test_sub: "بازی از منو آغاز می‌شود",
+    close_mon_btn: "بستن مانیتور",
+    play_audio_btn: "🔊 پخش صدا در دوربین",
+    musicbox_btn: "موزیک‌باکس",
+    back_to_menu_btn: "بازگشت به منو",
+    restart_btn: "شروع دوباره",
+    ctrl_input_mode_lbl: "حالت کنترل بازی (دکمه‌های لمسی/آیکون یا فقط کیبورد)",
+    ctrl_input_mode_hint: "اگر حالت «فقط کیبورد» را انتخاب کنی، تمام آیکون‌های مانیتور، ماسک و چراغ‌قوه از روی صفحه حذف می‌شوند و بازی با کلیدهای کیبورد کار می‌کند."
+  },
+  en: {
+    my_projects: "My Projects",
+    saved_projects_list_head: "Saved Projects List",
+    projects_page_hint: "Click any project name to load it immediately into the editor and game tester.",
+    nav_my_projects: "My Projects",
+    projects_desc: "Projects are saved locally in this browser on this device.",
+    new_project: "＋ New Project",
+    import_project: "＋ Import Project",
+    continue_last: "Continue Last Project",
+    transfer_hint: "To move a project to another device, export the project JSON file.",
+    nav_dashboard: "Dashboard",
+    nav_menu: "Game Menu",
+    nav_office: "Office",
+    nav_cameras: "Cameras",
+    nav_camfx: "Camera FX",
+    nav_chars: "Animatronics",
+    nav_logic: "Bot Movement Routes",
+    nav_nights: "Nights, Cutscenes & Game Over",
+    nav_controls: "Controls, Audio & Font",
+    nav_export: "Export Game",
+    nav_test: "Test Game",
+    dash_title: "Horror Game Builder",
+    dash_sub: "Project auto-saves in browser",
+    quick_start: "Quick Start",
+    quick_start_desc: "First create cameras and images, then configure animatronics, routes, audio, and nights.",
+    run_test: "Run Game Test",
+    proj_struct: "Project Structure",
+    tip_title: "Quick Guide",
+    tip_desc: "Menu audio plays on the title screen and stops immediately on NEW GAME or CONTINUE. Inside the office, opening cameras plays both office and camera audio simultaneously.",
+    menu_head: "Game Menu & Effects",
+    game_title_lbl: "Game Title",
+    start_btn_lbl: "Start Button Text",
+    menu_bg_lbl: "Menu Background Image",
+    menu_vid_lbl: "Menu Background Video (Optional - overrides image)",
+    remove_video: "Remove Menu Video",
+    menu_fx_lbl: "Menu Effect",
+    enable_snow_menu: "Enable Classic FNAF Static Snow on Menu Background",
+    enable_snow_bg: "Enable Classic FNAF Static Snow on Custom Background",
+    corner_link_head: "Menu Corner Link",
+    corner_link_img: "Link Icon Image",
+    corner_link_url: "Allowed Link URL",
+    allowed_links_hint: "Only YouTube, Aparat, Rubika, Bale, Telegram, and Game Jolt links are allowed.",
+    apply_settings: "Apply Settings",
+    menu_preview_head: "Menu Preview",
+    office_head: "Office Editor",
+    office_name_lbl: "Office Name",
+    office_bg_lbl: "Office Background Image",
+    look_speed_lbl: "Pan Look Sensitivity",
+    office_dark_lbl: "Overall Office Darkness:",
+    office_light_head: "Office Lighting & Atmosphere",
+    office_flicker_lbl: "Random Office Light Flicker",
+    flicker_interval_lbl: "Flicker Interval (Seconds)",
+    flicker_pulses_lbl: "Flicker Pulses per Event",
+    office_dust_lbl: "Add Subtle Floating Dust",
+    dust_density_lbl: "Dust Density",
+    office_preview_head: "Office Preview",
+    office_hint: "In the center of the office there is a 「   」 zone for the flashlight, and you can drag left/right to pan the view.",
+    cams_head: "Camera Editor",
+    add_cam_btn: "＋ Add Camera",
+    cam_name_lbl: "Camera Name",
+    cam_desc_lbl: "Description / Location",
+    cam_base_lbl: "Base Camera Image",
+    cam_multi_hint: "After creating a camera, you can add as many variant images/files as you want.",
+    save_cam_btn: "Save Camera",
+    built_cams_head: "Created Cameras",
+    musicbox_cam_head: "Music Box Camera",
+    cam_glitch_lbl: "Camera Glitch Intensity:",
+    camfx_head: "Camera Effects",
+    camfx_sub: "These settings apply only to camera feeds.",
+    cam_style_head: "Camera Visual Style",
+    cam_mode_lbl: "Visual Mode",
+    glitch_noise_head: "Glitch & Noise",
+    glitch_amt_lbl: "Glitch Intensity:",
+    noise_amt_lbl: "Image Noise:",
+    scan_amt_lbl: "Scanline Intensity",
+    color_shift_lbl: "Red/Blue Chromatic Shift",
+    cam_static_lbl: "Short Static Jitter",
+    fx_preview_head: "Effect Preview",
+    chars_head: "Animatronics (Normal & Phantom)",
+    char_name_lbl: "Animatronic Name",
+    char_type_lbl: "Animatronic Type",
+    char_office_img_lbl: "Office Arrival Image(s) (Optional - multiple allowed)",
+    char_office_snd_lbl: "Office Arrival Sound (Optional)",
+    char_repel_lbl: "How is it repelled from the Office?",
+    char_grace_lbl: "Reaction Time Before Jumpscare (Seconds)",
+    phantom_style_lbl: "Phantom Behavior Type",
+    phantom_img_lbl: "Phantom Image in Office (Transparent/Cutout Phantom)",
+    phantom_appear_lbl: "Appearance Check Interval in Office (Seconds)",
+    phantom_grace_lbl: "Reaction Time Before Phantom Attack (Seconds)",
+    js_frames_lbl: "Jumpscare Frames (Select multiple images for animation)",
+    js_sound_lbl: "Jumpscare Sound",
+    char_speed_lbl: "Base Movement Speed (Seconds)",
+    add_char_btn: "＋ Add Animatronic",
+    chars_list_head: "Animatronics List",
+    logic_head: "Step-by-Step Animatronic Movement Route",
+    logic_desc: "Select a normal animatronic, pick its starting camera, and click '＋ Add Next Move' to chain cameras and camera-image swaps until it enters the Office!",
+    select_bot_lbl: "1. Select Normal Animatronic",
+    start_cam_lbl: "2. Starting Camera (Home Position)",
+    start_cam_img_lbl: "Camera Image at Starting Position",
+    steps_head: "3. Next Movement Steps to Other Cameras:",
+    add_step_btn: "＋ Add Next Move",
+    office_arrival_head: "4. End of Route: Entering the Office",
+    office_arrival_desc: "After the final step, the bot enters the Office. If not repelled using the chosen method within the timer, it triggers a jumpscare.",
+    repel_override_lbl: "Office Repel Method",
+    js_delay_lbl: "Seconds Until Jumpscare in Office",
+    save_route_btn: "💾 Save Animatronic Route",
+    saved_routes_head: "Saved Animatronic Routes",
+    nights_head: "Nights, Newspaper, Cutscenes & Game Over",
+    night_settings_head: "Night & End Hour Settings",
+    night_num_lbl: "Current Night Label (e.g. Night 1)",
+    end_hour_lbl: "Survive Until Hour (e.g. 6 AM)",
+    sec_per_hour_lbl: "Seconds per In-Game Hour (Default 60s)",
+    multi_nights_head: "Nights Management & Per-Night Cutscenes",
+    multi_nights_desc: "Add nights, assign each night its own cutscene (image or video), and click a night to make it active.",
+    new_night_cutscene_lbl: "Custom Cutscene for This Night (Image or Video - Optional)",
+    add_night_btn: "＋ Add Night with Cutscene",
+    newgame_intro_head: "Newspaper & Intro Cutscene (New Game)",
+    newspaper_img_lbl: "Newspaper Image on New Game (Optional)",
+    intro_cutscene_lbl: "Intro Cutscene After Newspaper (Image or Video - Optional)",
+    clear_item: "Remove File",
+    post_night_head: "Post-Night Cutscene & Game Over Screen",
+    win_cutscene_lbl: "Default Post-Night Cutscene (Image or Video - Optional)",
+    gameover_head: "Game Over Screen Settings",
+    gameover_bg_lbl: "Game Over Background Image",
+    gameover_title_lbl: "Game Over Title",
+    gameover_text_lbl: "Custom Game Over Message",
+    controls_head: "Controls, Mechanics, Sounds & Font",
+    ctrl_imgs_head: "Button Images & Mask Overlay",
+    mask_view_lbl: "Mask Overlay Image (When wearing mask)",
+    mask_btn_img_lbl: "Mask Button Image (Optional)",
+    cam_btn_img_lbl: "Open Camera Button Image (Optional)",
+    cam_close_btn_img_lbl: "Close Camera Button Image (Optional)",
+    audio_btn_img_lbl: "Camera Audio Lure Button Image (Optional)",
+    flash_bracket_note: "Note: The flashlight has no bottom button; it appears in front of the office as 「   」 which activates when tapped/clicked.",
+    mech_keys_head: "Camera Audio Lure, Keyboard Keys & Corner Hint",
+    show_mask_lbl: "Show Mask Button",
+    show_audio_lure_lbl: "Show Audio Lure Button in Cameras",
+    audio_lure_cams_lbl: "Select Cameras Where Audio Lure is Available:",
+    keyboard_binds_head: "Keyboard Hotkeys (Optional for Desktop)",
+    key_mask_lbl: "Mask Key",
+    key_cam_lbl: "Camera Key",
+    key_flash_lbl: "Flashlight Key",
+    corner_hint_head: "Small Corner Helper Text (e.g. Keybind Hint)",
+    corner_hint_text_lbl: "Hint Text",
+    corner_hint_pos_lbl: "Screen Corner Position",
+    corner_hint_hide_lbl: "Auto-Hide After Seconds (0 = Stay Visible)",
+    font_lbl: "UI Font",
+    sounds_head: "Game Sounds & Music",
+    snd_menu_music: "Main Menu Music (Stops when game starts)",
+    snd_menu_click: "Menu Button Click Sound",
+    snd_office_music: "Office Ambience (Keeps playing alongside camera audio)",
+    snd_cam_music: "General Camera Audio",
+    snd_cam_toggle: "Monitor Open/Close Sound",
+    snd_mask_toggle: "Mask Put On / Take Off Sound",
+    snd_mask_loop: "Mask Breathing / Ambience Loop",
+    snd_flash_toggle: "Flashlight Click Sound",
+    snd_audio_lure: "Camera Audio Lure Sound (Lures bots back)",
+    export_head: "Export Final Game",
+    build_playable_head: "Build Standalone HTML Game",
+    build_playable_desc: "Generates a standalone playable HTML file containing all settings, audio, cameras, animatronics, phantoms, cutscenes, and Game Over screen.",
+    export_orient_lbl: "Screen Orientation",
+    export_html_btn: "Build & Download Playable Game",
+    save_json_btn: "Save Project File (JSON)",
+    save_my_proj_btn: "Save to My Projects",
+    export_hint: "Tip: Save your project and test it in the Test Game tab before exporting.",
+    test_head: "Test Game",
+    test_sub: "Game starts from the main menu",
+    close_mon_btn: "Close Monitor",
+    play_audio_btn: "🔊 Play Audio in Cam",
+    musicbox_btn: "Music Box",
+    back_to_menu_btn: "Back to Menu",
+    restart_btn: "Restart",
+    ctrl_input_mode_lbl: "Control Input Mode (On-Screen Icons or Keyboard Only)",
+    ctrl_input_mode_hint: "If Keyboard Only is selected, all on-screen icons (Monitor, Mask, Flashlight) are hidden and controls work via keyboard keys."
+  }
+};
+
+const $ = id => document.getElementById(id);
+
+/* INDEXEDDB RELIABLE STORAGE FOR LARGE MEDIA/PROJECTS */
+const DB_NAME = "NightShiftEngineDB";
+const DB_STORE = "kv";
+let dbPromise = null;
+
+function openEngineDB() {
+  if (dbPromise) return dbPromise;
+  dbPromise = new Promise(resolve => {
+    try {
+      if (!("indexedDB" in window)) return resolve(null);
+      const req = indexedDB.open(DB_NAME, 1);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains(DB_STORE)) db.createObjectStore(DB_STORE);
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => resolve(null);
+    } catch (e) { resolve(null); }
+  });
+  return dbPromise;
+}
+
+async function idbSet(key, val) {
+  const db = await openEngineDB();
+  if (!db) return false;
+  return new Promise(resolve => {
+    try {
+      const tx = db.transaction(DB_STORE, "readwrite");
+      tx.objectStore(DB_STORE).put(val, key);
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = () => resolve(false);
+    } catch (e) { resolve(false); }
+  });
+}
+
+async function idbGet(key) {
+  const db = await openEngineDB();
+  if (!db) return null;
+  return new Promise(resolve => {
+    try {
+      const tx = db.transaction(DB_STORE, "readonly");
+      const req = tx.objectStore(DB_STORE).get(key);
+      req.onsuccess = () => resolve(req.result ?? null);
+      req.onerror = () => resolve(null);
+    } catch (e) { resolve(null); }
+  });
+}
+
+function applyEngineLanguage() {
+  const lang = state.lang === "en" ? "en" : "fa";
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "en" ? "ltr" : "rtl";
+  if ($("langBadge")) $("langBadge").textContent = lang === "en" ? "English" : "فارسی";
+  const dict = I18N[lang] || I18N.fa;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const k = el.getAttribute("data-i18n");
+    if (dict[k]) el.textContent = dict[k];
+  });
+}
+
+function toggleEngineLang() {
+  state.lang = state.lang === "en" ? "fa" : "en";
+  applyEngineLanguage();
+  save();
+}
+
+function migrate() {
+  if (!Array.isArray(state.cameras)) state.cameras = [];
+  if (!Array.isArray(state.characters)) state.characters = [];
+  if (!Array.isArray(state.nights)) state.nights = [];
+  state.cameras.forEach(c => {
+    if (!Array.isArray(c.variants)) {
+      c.variants = [];
+      if (c.alt) c.variants.push({ id: "v" + Math.random(), name: c.altName || "تصویر جایگزین", img: c.alt });
+    }
+    c.activeMode = "base";
+    c.activeChar = "";
+  });
+  state.characters.forEach(ch => {
+    if (!ch.type) ch.type = "normal";
+    if (!Array.isArray(ch.jsFrames)) ch.jsFrames = ch.img ? [ch.img] : [];
+    if (!Array.isArray(ch.officeImgs)) ch.officeImgs = [];
+    if (!Array.isArray(ch.routeSteps)) ch.routeSteps = [];
+    if (!ch.repelMode) ch.repelMode = "mask";
+    if (!ch.graceSec) ch.graceSec = 4;
+  });
+  state.nights.forEach(n => {
+    if (!n.id) n.id = "n" + Math.random();
+    n.endHour = Number(n.endHour) || 6;
+    n.cutscene = n.cutscene || "";
+    n.cutsceneType = n.cutsceneType || "";
+  });
+  if (!Array.isArray(state.audioLureCams)) state.audioLureCams = [];
+}
+
+function cloneProjectData(src) {
+  return JSON.parse(JSON.stringify(src));
+}
+
+function save() {
+  const snapshot = cloneProjectData(state);
+  idbSet("current_project", snapshot);
+  try {
+    localStorage.setItem("nightshift05", JSON.stringify(snapshot));
+  } catch (e) {
+    // IndexedDB holds full media even when localStorage hits quota
+  }
+  renderAll();
+}
+
+async function load() {
+  let loadedFromIdb = false;
+  try {
+    const idbData = await idbGet("current_project");
+    if (idbData && typeof idbData === "object") {
+      Object.assign(state, idbData);
+      loadedFromIdb = true;
+    }
+  } catch (e) {}
+
+  if (!loadedFromIdb) {
+    try {
+      let d = JSON.parse(localStorage.getItem("nightshift05") || "null");
+      if (d) Object.assign(state, d);
+    } catch (e) {}
+  }
+
+  try {
+    const projIdb = await idbGet("saved_projects_list");
+    if (Array.isArray(projIdb) && projIdb.length) {
+      try { localStorage.setItem("nightshift_projects", JSON.stringify(projIdb.slice(0, 30))); } catch (e) {}
+    }
+  } catch (e) {}
+
+  migrate();
+  applyEngineLanguage();
+  renderAll();
+  renderProjectLauncher();
+}
+
+function projectCollection() {
+  try {
+    const raw = JSON.parse(localStorage.getItem("nightshift_projects") || "[]");
+    return Array.isArray(raw) ? raw : [];
+  } catch (e) { return []; }
+}
+
+async function persistProjectCollection(list) {
+  const trimmed = list.slice(0, 30);
+  await idbSet("saved_projects_list", trimmed);
+  try {
+    localStorage.setItem("nightshift_projects", JSON.stringify(trimmed));
+  } catch (e) {
+    // Kept safely in IndexedDB
+  }
+}
+
+async function saveToProjects() {
+  let title = prompt(state.lang === "en" ? "Enter project name:" : "نام پروژه را وارد کن:", $("gameTitle")?.value || state.title || "پروژه‌ی جدید");
+  if (title === null) return;
+  let list = projectCollection();
+  const idbList = await idbGet("saved_projects_list");
+  if (Array.isArray(idbList) && idbList.length > list.length) list = idbList;
+
+  let id = "p" + Date.now();
+  list.unshift({
+    id,
+    title: title.trim() || "پروژه‌ی بدون نام",
+    data: cloneProjectData(state),
+    updated: new Date().toLocaleString()
+  });
+  await persistProjectCollection(list);
+  alert(state.lang === "en" ? "Saved to My Projects." : "پروژه در فهرست پروژه‌های من ذخیره شد.");
+  renderProjectLauncher();
+  renderMyProjectsPage();
+}
+
+function renderProjectLauncher() {
+  let box = $("savedProjects");
+  if (!box) return;
+  let list = projectCollection();
+  box.innerHTML = list.length
+    ? list.map(x => `<button class="project-name-row" onclick="openSavedProject('${x.id}', true)">${esc(x.title)}</button>`).join("")
+    : `<p class="muted">${state.lang === "en" ? "No saved projects yet." : "هنوز پروژه‌ای ذخیره نشده است."}</p>`;
+}
+
+function renderMyProjectsPage() {
+  const box = $("myProjectsPageList");
+  if (!box) return;
+  const list = projectCollection();
+  if (!list.length) {
+    box.innerHTML = `<p class="muted">${state.lang === "en" ? "No saved projects yet." : "هنوز پروژه‌ای در «پروژه‌های من» ذخیره نشده است."}</p>`;
+    return;
+  }
+  box.innerHTML = list.map(x => `
+    <div class="item" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <button class="project-name-row" style="border:0;padding:4px 6px;flex:1" onclick="openSavedProject('${x.id}', false)">${esc(x.title)}</button>
+      <span class="small">${esc(x.updated || "")}</span>
+      <button class="danger" onclick="deleteSavedProject('${x.id}')">${state.lang === "en" ? "Delete" : "حذف"}</button>
+    </div>
+  `).join("");
+}
+
+async function openSavedProject(id, closeLauncher = true) {
+  let list = projectCollection();
+  let p = list.find(x => x.id === id);
+  if (!p) {
+    const idbList = await idbGet("saved_projects_list");
+    if (Array.isArray(idbList)) {
+      list = idbList;
+      p = list.find(x => x.id === id);
+    }
+  }
+  if (!p || !p.data) return;
+  resetGame();
+  Object.keys(state).forEach(k => delete state[k]);
+  Object.assign(state, cloneProjectData(p.data));
+  migrate();
+  applyEngineLanguage();
+  save();
+  if (closeLauncher && $("projectLauncher")) $("projectLauncher").style.display = "none";
+  showPage("dashboard");
+}
+
+async function deleteSavedProject(id) {
+  let list = projectCollection().filter(x => x.id !== id);
+  await persistProjectCollection(list);
+  renderProjectLauncher();
+  renderMyProjectsPage();
+}
+
+function newProject() {
+  if (!confirm(state.lang === "en" ? "Start a fresh project? Unsaved changes will be cleared." : "یک پروژه‌ی تازه بسازیم؟ تغییرات ذخیره‌نشده‌ی فعلی کنار گذاشته می‌شود.")) return;
+  localStorage.removeItem("nightshift05");
+  idbSet("current_project", null);
+  location.reload();
+}
+
+function showPage(id) {
+  document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.id === id));
+  document.querySelectorAll(".nav button").forEach(b => b.classList.toggle("active", b.dataset.page === id));
+  if (id === "logic") loadCharacterRouteEditor();
+  if (id === "myProjects") renderMyProjectsPage();
+}
+document.querySelectorAll(".nav button").forEach(b => b.onclick = () => showPage(b.dataset.page));
+
+$("importProjectBtn").onclick = () => $("importProjectFile").click();
+$("importProjectFile").onchange = () => {
+  const f = $("importProjectFile").files && $("importProjectFile").files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = async () => {
+    try {
+      const data = JSON.parse(r.result);
+      if (!data || typeof data !== "object" || !Array.isArray(data.cameras)) throw new Error("bad");
+      const title = prompt("نام پروژه‌ی واردشده را بنویس:", data.title || "پروژه‌ی واردشده") || "پروژه‌ی واردشده";
+      const list = projectCollection();
+      list.unshift({ id: "p" + Date.now(), title, data: cloneProjectData(data), updated: new Date().toLocaleString() });
+      await persistProjectCollection(list);
+      renderProjectLauncher();
+      renderMyProjectsPage();
+      alert("پروژه اضافه شد.");
+    } catch (e) {
+      alert("فایل پروژه معتبر نیست.");
+    }
+  };
+  r.readAsText(f);
+  $("importProjectFile").value = "";
+};
+
+function readFile(input, cb) {
+  let f = $(input)?.files?.[0];
+  if (!f) return;
+  let r = new FileReader();
+  r.onload = () => {
+    const dataUrl = r.result;
+    if ($(input)) $(input).value = "";
+    cb(dataUrl, f);
+  };
+  r.readAsDataURL(f);
+}
+
+function readMultipleFiles(fileList, cb) {
+  if (!fileList || !fileList.length) return cb([]);
+  let results = new Array(fileList.length);
+  let done = 0;
+  Array.from(fileList).forEach((f, idx) => {
+    let r = new FileReader();
+    r.onload = () => {
+      results[idx] = r.result;
+      done++;
+      if (done === fileList.length) cb(results.filter(Boolean));
+    };
+    r.readAsDataURL(f);
+  });
+}
+
+/* NIGHTS & PER-NIGHT CUTSCENES */
+function addCustomNight() {
+  const name = ($("newNightNameInput")?.value || "").trim() || `Night ${(state.nights.length || 0) + 1}`;
+  const endHour = Math.max(1, Math.min(12, Number($("newNightEndHourInput")?.value) || Number(state.nightEndHour) || 6));
+  const file = $("newNightCutsceneInput")?.files?.[0];
+  const createNightEntry = (cutscene = "", cutsceneType = "") => {
+    const entry = {
+      id: "night_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+      name,
+      endHour,
+      cutscene,
+      cutsceneType
+    };
+    state.nights.push(entry);
+    state.activeNightId = entry.id;
+    state.nightLabel = entry.name;
+    state.nightEndHour = entry.endHour;
+    if ($("newNightNameInput")) $("newNightNameInput").value = "";
+    if ($("newNightCutsceneInput")) $("newNightCutsceneInput").value = "";
+    save();
+  };
+  if (file) {
+    const r = new FileReader();
+    r.onload = () => createNightEntry(r.result, file.type.startsWith("video/") ? "video" : "image");
+    r.readAsDataURL(file);
+  } else {
+    createNightEntry("", "");
+  }
+}
+
+function selectActiveNight(nightId) {
+  const n = state.nights.find(x => x.id === nightId);
+  if (!n) return;
+  state.activeNightId = n.id;
+  state.nightLabel = n.name;
+  state.nightEndHour = n.endHour || 6;
+  save();
+}
+
+function setNightCutscene(nightId, input) {
+  const n = state.nights.find(x => x.id === nightId);
+  const f = input?.files?.[0];
+  if (!n || !f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    n.cutscene = r.result;
+    n.cutsceneType = f.type.startsWith("video/") ? "video" : "image";
+    input.value = "";
+    save();
+  };
+  r.readAsDataURL(f);
+}
+
+function clearNightCutscene(nightId) {
+  const n = state.nights.find(x => x.id === nightId);
+  if (!n) return;
+  n.cutscene = "";
+  n.cutsceneType = "";
+  save();
+}
+
+function deleteCustomNight(nightId) {
+  state.nights = state.nights.filter(x => x.id !== nightId);
+  if (state.activeNightId === nightId) state.activeNightId = state.nights[0]?.id || "";
+  save();
+}
+
+function getActiveNightConfig() {
+  if (state.activeNightId) {
+    const found = state.nights.find(n => n.id === state.activeNightId);
+    if (found) return found;
+  }
+  const byLabel = state.nights.find(n => n.name === state.nightLabel);
+  if (byLabel) return byLabel;
+  return null;
+}
+
+/* CAMERAS */
+function addCamera() {
+  let n = $("camName").value.trim();
+  if (!n) return alert(state.lang === "en" ? "Enter camera name." : "نام دوربین را وارد کن.");
+  let f = $("camBase").files[0], base = "";
+  let done = () => {
+    state.cameras.push({ id: "c" + Date.now() + Math.random(), name: n, desc: $("camDesc").value, base, variants: [], activeMode: "base", activeChar: "" });
+    $("camName").value = "";
+    $("camDesc").value = "";
+    $("camBase").value = "";
+    save();
+  };
+  if (f) {
+    let r = new FileReader();
+    r.onload = () => { base = r.result; done(); };
+    r.readAsDataURL(f);
+  } else done();
+}
+
+function addVariant(id, input) {
+  let files = Array.from(input.files || []);
+  if (!files.length) return;
+  let c = state.cameras.find(x => x.id === id);
+  if (!c) return;
+  files.forEach((f, idx) => {
+    let defaultName = f.name ? f.name.replace(/\.[^.]+$/, "") : ("حالت " + ((c.variants?.length || 0) + idx + 1));
+    let name = files.length === 1 ? prompt(state.lang === "en" ? "Variant image name:" : "نام تصویر جایگزین را بنویس:", defaultName) : defaultName;
+    if (name === null) return;
+    let r = new FileReader();
+    r.onload = () => {
+      c.variants.push({ id: "v" + Date.now() + "_" + idx + "_" + Math.random(), name: name || defaultName, img: r.result });
+      save();
+    };
+    r.readAsDataURL(f);
+  });
+  input.value = "";
+}
+
+function removeVariant(cid, vid) {
+  let c = state.cameras.find(x => x.id === cid);
+  if (c) {
+    c.variants = c.variants.filter(v => v.id !== vid);
+    save();
+  }
+}
+
+function delCamera(id) {
+  state.cameras = state.cameras.filter(c => c.id !== id);
+  if (state.musicCam === id) state.musicCam = "";
+  state.audioLureCams = (state.audioLureCams || []).filter(cid => cid !== id);
+  save();
+}
+
+/* ANIMATRONICS (NORMAL + PHANTOM) */
+function toggleCharTypeFields() {
+  const isPhantom = $("charType").value === "phantom";
+  $("normalCharFields").classList.toggle("hidden", isPhantom);
+  $("phantomCharFields").classList.toggle("hidden", !isPhantom);
+}
+
+function addCharacter() {
+  let n = $("charName").value.trim();
+  if (!n) return alert(state.lang === "en" ? "Enter animatronic name." : "نام ربات را وارد کن.");
+  const type = $("charType").value;
+  const speed = Math.max(2, Number($("charSpeed").value) || 10);
+
+  readMultipleFiles($("charJsFrames").files, jsFrames => {
+    const finishWithJsSound = jsSound => {
+      if (type === "phantom") {
+        readMultipleFiles($("charPhantomImg").files, pImgs => {
+          state.characters.push({
+            id: "a" + Date.now() + Math.random(),
+            name: n,
+            type: "phantom",
+            phantomBehavior: $("phantomBehavior").value,
+            phantomImg: pImgs[0] || "",
+            phantomInterval: Math.max(5, Number($("phantomInterval").value) || 18),
+            graceSec: Math.max(1, Number($("phantomGraceSec").value) || 3),
+            jsFrames: jsFrames.slice(),
+            jsSound,
+            speed
+          });
+          resetCharForm();
+          save();
+        });
+      } else {
+        readMultipleFiles($("charOfficeImgs").files, officeImgs => {
+          const finishOfficeSound = officeSound => {
+            state.characters.push({
+              id: "a" + Date.now() + Math.random(),
+              name: n,
+              type: "normal",
+              officeImgs: officeImgs.slice(),
+              officeSound,
+              repelMode: $("charRepel").value,
+              graceSec: Math.max(1, Number($("charGraceSec").value) || 4),
+              camWatchMode: $("charCamWatchMode") ? $("charCamWatchMode").value : "none",
+              jsFrames: jsFrames.slice(),
+              jsSound,
+              speed,
+              startCam: state.cameras[0]?.id || "",
+              startImg: "base",
+              routeSteps: []
+            });
+            resetCharForm();
+            save();
+          };
+          if ($("charOfficeSound").files?.[0]) {
+            readFile("charOfficeSound", res => finishOfficeSound(res));
+          } else finishOfficeSound("");
+        });
+      }
+    };
+    if ($("charJsSound").files?.[0]) {
+      readFile("charJsSound", res => finishWithJsSound(res));
+    } else finishWithJsSound("");
+  });
+}
+
+function resetCharForm() {
+  $("charName").value = "";
+  $("charOfficeImgs").value = "";
+  $("charOfficeSound").value = "";
+  $("charPhantomImg").value = "";
+  $("charJsFrames").value = "";
+  $("charJsSound").value = "";
+}
+
+function delCharacter(id) {
+  state.characters = state.characters.filter(c => c.id !== id);
+  save();
+}
+
+/* STEP-BY-STEP MOVEMENT ROUTE EDITOR */
+function getCamVariantOptions(camId, selectedVal = "base") {
+  const cam = state.cameras.find(c => c.id === camId);
+  let html = `<option value="base" ${selectedVal === "base" ? "selected" : ""}>${state.lang === "en" ? "Base Camera Image" : "تصویر اصلی دوربین"}</option>`;
+  if (cam && Array.isArray(cam.variants)) {
+    cam.variants.forEach(v => {
+      html += `<option value="${v.id}" ${selectedVal === v.id ? "selected" : ""}>${esc(v.name)}</option>`;
+    });
+  }
+  return html;
+}
+
+function loadCharacterRouteEditor() {
+  const charId = $("routeChar").value;
+  const ch = state.characters.find(c => c.id === charId && c.type !== "phantom");
+  const startCamSel = $("routeStartCam");
+  const startImgSel = $("routeStartImg");
+  const container = $("routeStepsContainer");
+  if (!ch) {
+    container.innerHTML = `<p class="muted">${state.lang === "en" ? "Create a normal animatronic first." : "ابتدا یک ربات عادی در بخش انیماترونیک‌ها بساز."}</p>`;
+    return;
+  }
+  startCamSel.innerHTML = state.cameras.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join("");
+  if (ch.startCam && state.cameras.some(c => c.id === ch.startCam)) startCamSel.value = ch.startCam;
+  startImgSel.innerHTML = getCamVariantOptions(startCamSel.value, ch.startImg || "base");
+  startCamSel.onchange = () => {
+    startImgSel.innerHTML = getCamVariantOptions(startCamSel.value, "base");
+  };
+
+  $("routeRepelMode").value = ch.repelMode || "mask";
+  $("routeJsDelay").value = ch.graceSec || 4;
+
+  container.innerHTML = "";
+  (ch.routeSteps || []).forEach(st => addRouteStepUI(st.camId, st.variantId, st.delaySec));
+}
+
+function addRouteStepUI(camId = "", variantId = "base", delaySec = 10) {
+  if (!state.cameras.length) return alert(state.lang === "en" ? "Create cameras first." : "ابتدا دوربین‌ها را بساز.");
+  const container = $("routeStepsContainer");
+  const chosenCam = camId && state.cameras.some(c => c.id === camId) ? camId : state.cameras[0].id;
+  const row = document.createElement("div");
+  row.className = "route-step";
+  row.innerHTML = `
+    <div>
+      <label class="small">${state.lang === "en" ? "Next Camera" : "دوربین بعدی"}</label>
+      <select class="step-cam">${state.cameras.map(c => `<option value="${c.id}" ${c.id === chosenCam ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</select>
+    </div>
+    <div>
+      <label class="small">${state.lang === "en" ? "Switch Cam Image To" : "تغییر عکس دوربین به"}</label>
+      <select class="step-img">${getCamVariantOptions(chosenCam, variantId)}</select>
+    </div>
+    <div>
+      <label class="small">${state.lang === "en" ? "Wait (sec)" : "مکث (ثانیه)"}</label>
+      <input type="number" class="step-sec" min="2" max="120" value="${delaySec || 10}">
+    </div>
+    <button type="button" class="danger" onclick="this.parentElement.remove()" title="حذف">✕</button>
+  `;
+  const camSel = row.querySelector(".step-cam");
+  const imgSel = row.querySelector(".step-img");
+  camSel.onchange = () => { imgSel.innerHTML = getCamVariantOptions(camSel.value, "base"); };
+  container.appendChild(row);
+}
+
+function saveCharacterRoute() {
+  const charId = $("routeChar").value;
+  const ch = state.characters.find(c => c.id === charId && c.type !== "phantom");
+  if (!ch) return alert(state.lang === "en" ? "Select a normal animatronic." : "یک ربات عادی انتخاب کن.");
+  ch.startCam = $("routeStartCam").value;
+  ch.startImg = $("routeStartImg").value;
+  ch.repelMode = $("routeRepelMode").value;
+  ch.graceSec = Math.max(1, Number($("routeJsDelay").value) || 4);
+
+  const steps = [];
+  document.querySelectorAll("#routeStepsContainer .route-step").forEach(row => {
+    steps.push({
+      camId: row.querySelector(".step-cam").value,
+      variantId: row.querySelector(".step-img").value,
+      delaySec: Math.max(2, Number(row.querySelector(".step-sec").value) || 10)
+    });
+  });
+  ch.routeSteps = steps;
+  save();
+  alert(state.lang === "en" ? "Movement route saved!" : "مسیر حرکت ربات ذخیره شد!");
+}
+
+/* AUDIO ENGINE: SEPARATE CHANNELS SO OFFICE + CAMERA CAN PLAY SIMULTANEOUSLY, AND MENU AUDIO STOPS ON GAME START */
+let menuAudioEl = null;
+let officeAudioEl = null;
+let cameraAudioEl = null;
+let cameraAudioSrc = "";
+let maskLoopAudioEl = null;
+let menuAudioStarted = false;
+const activeOneShots = new Set();
+
+function stopAudioEl(el) {
+  if (!el) return;
+  try { el.pause(); el.currentTime = 0; el.src = ""; } catch (e) {}
+}
+
+function stopAllOneShots() {
+  activeOneShots.forEach(a => {
+    try { a.pause(); a.currentTime = 0; a.src = ""; } catch (e) {}
+  });
+  activeOneShots.clear();
+}
+
+function playOneShot(src, vol = 0.85) {
+  if (!src) return;
+  if (nightEnded && !running) return;
+  try {
+    const a = new Audio(src);
+    a.volume = vol;
+    activeOneShots.add(a);
+    const cleanup = () => activeOneShots.delete(a);
+    a.addEventListener("ended", cleanup, { once: true });
+    a.addEventListener("error", cleanup, { once: true });
+    a.play().catch(cleanup);
+  } catch (e) {}
+}
+
+function playMenuClick() {
+  playOneShot(state.menuClickSound, 0.85);
+}
+
+function startMenuMusic() {
+  stopAllGameAudio();
+  if (!state.menuMusic) return;
+  try {
+    menuAudioEl = new Audio(state.menuMusic);
+    menuAudioEl.loop = true;
+    menuAudioEl.volume = 0.72;
+    menuAudioEl.play().catch(() => {});
+  } catch (e) {}
+}
+
+function stopMenuMusic() {
+  stopAudioEl(menuAudioEl);
+  menuAudioEl = null;
+}
+
+function startOfficeAudio() {
+  stopMenuMusic();
+  if (!state.officeMusic || !running || nightEnded) return;
+  if (officeAudioEl && !officeAudioEl.paused) return;
+  try {
+    officeAudioEl = new Audio(state.officeMusic);
+    officeAudioEl.loop = true;
+    officeAudioEl.volume = 0.65;
+    officeAudioEl.play().catch(() => {});
+  } catch (e) {}
+}
+
+function stopOfficeAudio() {
+  stopAudioEl(officeAudioEl);
+  officeAudioEl = null;
+}
+
+function startCameraAudio(src) {
+  if (!src || !running || nightEnded) { stopCameraAudio(); return; }
+  if (cameraAudioEl && cameraAudioSrc === src && !cameraAudioEl.paused) return;
+  stopCameraAudio();
+  cameraAudioSrc = src;
+  try {
+    cameraAudioEl = new Audio(src);
+    cameraAudioEl.loop = true;
+    cameraAudioEl.volume = 0.68;
+    cameraAudioEl.play().catch(() => {});
+  } catch (e) {}
+}
+
+function stopCameraAudio() {
+  stopAudioEl(cameraAudioEl);
+  cameraAudioEl = null;
+  cameraAudioSrc = "";
+}
+
+function startMaskLoopAudio() {
+  if (!state.maskMusic || !running || nightEnded) return;
+  if (maskLoopAudioEl && !maskLoopAudioEl.paused) return;
+  try {
+    maskLoopAudioEl = new Audio(state.maskMusic);
+    maskLoopAudioEl.loop = true;
+    maskLoopAudioEl.volume = 0.7;
+    maskLoopAudioEl.play().catch(() => {});
+  } catch (e) {}
+}
+
+function stopMaskLoopAudio() {
+  stopAudioEl(maskLoopAudioEl);
+  maskLoopAudioEl = null;
+}
+
+function stopAllGameAudio() {
+  stopMenuMusic();
+  stopOfficeAudio();
+  stopCameraAudio();
+  stopMaskLoopAudio();
+  stopAllOneShots();
+  document.querySelectorAll("audio").forEach(a => {
+    try { a.pause(); a.currentTime = 0; } catch(e) {}
+  });
+}
+
+function setAudioFile(input, key, callback) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    state[key] = reader.result;
+    input.value = "";
+    save();
+    if (callback) callback();
+  };
+  reader.readAsDataURL(file);
+}
+
+function setCameraMusic(id, input) {
+  const cam = state.cameras.find(c => c.id === id);
+  if (!cam) return;
+  const file = input.files && input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    cam.music = reader.result;
+    input.value = "";
+    save();
+  };
+  reader.readAsDataURL(file);
+}
+
+function setupAudioInputs() {
+  [
+    ["menuMusicFile", "menuMusic"],
+    ["menuClickFile", "menuClickSound"],
+    ["officeMusicFile", "officeMusic"],
+    ["cameraMusicFile", "cameraMusic"],
+    ["camToggleFile", "camToggleSound"],
+    ["maskToggleFile", "maskToggleSound"],
+    ["maskMusicFile", "maskMusic"],
+    ["flashToggleFile", "flashToggleSound"],
+    ["audioLureFile", "audioLureSound"]
+  ].forEach(([id, key]) => {
+    const el = $(id);
+    if (el) el.onchange = () => setAudioFile(el, key);
+  });
+}
+
+/* ATMOSPHERE & CAMERA FX */
+function makeDustHTML(amount) {
+  let count = Math.max(4, Math.min(100, Number(amount) || 40)), html = "";
+  for (let i = 0; i < count; i++) {
+    const left = (i * 37 + 13) % 100, delay = (i * 1.73) % 14, duration = 10 + (i % 8) * 2, drift = ((i * 19) % 70) - 35, opacity = .18 + ((i % 5) * .045);
+    html += `<i class="office-dust-particle" style="left:${left}%;bottom:${(i * 23) % 85}%;--dur:${duration}s;animation-delay:-${delay}s;--drift:${drift}px;--op:${opacity}"></i>`;
+  }
+  return html;
+}
+
+function updateCameraFxPreview() {
+  const el = $("camFxPreview");
+  if (!el) return;
+  el.style.setProperty("--glitch", (state.glitch || 0) / 100);
+  el.style.setProperty("--noise", (state.camNoise || 0) / 100);
+  el.style.setProperty("--scan", (state.camScan || 0) / 100);
+  el.classList.toggle("glitch", (state.glitch || 0) > 0);
+  el.classList.toggle("fx-noise", (state.camNoise || 0) > 0);
+  el.classList.toggle("fx-scan", (state.camScan || 0) > 0);
+  el.classList.toggle("fx-color", state.camColorShift !== false);
+  el.classList.toggle("fx-static", !!state.camStatic);
+  el.classList.toggle("classic-camera", state.cameraStyle !== "clean");
+  el.classList.toggle("heavy-camera", state.cameraStyle === "heavy");
+}
+
+function saveProjectFile() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "NightShift-Project.json";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1200);
+}
+
+/* RENDER ALL UI */
+function renderAll() {
+  $("cameraList").innerHTML = state.cameras.map(c => `
+    <div class="item">
+      <strong>${esc(c.name)}</strong>
+      <span class="small">${esc(c.desc || "")} · ${c.base ? "تصویر اصلی ✓" : "بدون تصویر اصلی"} · ${(c.variants || []).length} عکس جایگزین</span>
+      <label>${state.lang === "en" ? "Add Variant Image(s) (Multiple allowed)" : "افزودن عکس جایگزین (می‌توانید چند فایل هم‌زمان انتخاب کنید)"}</label>
+      <input type="file" accept="image/*" multiple onchange="addVariant('${c.id}',this)">
+      <label>${state.lang === "en" ? "Camera Specific Audio" : "موسیقی اختصاصی این دوربین"}</label>
+      <input type="file" accept="audio/*" onchange="setCameraMusic('${c.id}',this)">
+      ${(c.variants || []).map(v => `<div class="small" style="margin-top:4px">${esc(v.name)} <button onclick="removeVariant('${c.id}','${v.id}')">✕</button></div>`).join("")}
+      <button class="danger" style="margin-top:6px" onclick="delCamera('${c.id}')">${state.lang === "en" ? "Delete Camera" : "حذف دوربین"}</button>
+    </div>
+  `).join("") || `<p class="muted">${state.lang === "en" ? "No cameras created yet." : "هنوز دوربینی نساخته‌ای."}</p>`;
+
+  $("characterList").innerHTML = state.characters.map(c => `
+    <div class="item">
+      <strong>${esc(c.name)} <span class="small">(${c.type === "phantom" ? "Phantom / فانتوم" : "Normal / عادی"})</span></strong>
+      <span class="small">
+        ${c.type === "phantom"
+          ? `رفتار: ${c.phantomBehavior === "flashlight" ? "زدن چراغ‌قوه" : "ندیدن / بالا دادن مانیتور"} · مهلت: ${c.graceSec}s`
+          : `دفع با: ${c.repelMode} · عکس آفیس: ${(c.officeImgs || []).length} · مهلت: ${c.graceSec}s`
+        } · فریم جامپ‌اسکر: ${(c.jsFrames || []).length}
+      </span>
+      <button class="danger" style="margin-top:5px" onclick="delCharacter('${c.id}')">${state.lang === "en" ? "Delete" : "حذف"}</button>
+    </div>
+  `).join("") || `<p class="muted">${state.lang === "en" ? "No animatronics added." : "هنوز رباتی اضافه نشده."}</p>`;
+
+  if ($("customNightsList")) {
+    $("customNightsList").innerHTML = (state.nights || []).map(n => {
+      const isAct = state.activeNightId === n.id || (!state.activeNightId && state.nightLabel === n.name);
+      return `
+        <div class="item" style="${isAct ? "border-color:#56d6c3" : ""}">
+          <strong>${esc(n.name)} <span class="small">(${n.endHour || 6} AM)</span> ${isAct ? '<span class="small" style="color:#8ef3e3">[فعال]</span>' : ""}</strong>
+          <span class="small">کاتسین این شب: ${n.cutscene ? (n.cutsceneType === "video" ? "ویدیو ✓" : "تصویر ✓") : "ندارد"}</span>
+          <label class="small">تغییر کاتسین اختصاصی ${esc(n.name)}:</label>
+          <input type="file" accept="image/*,video/*" onchange="setNightCutscene('${n.id}', this)">
+          <div class="row" style="margin-top:6px">
+            <button type="button" class="small primary" onclick="selectActiveNight('${n.id}')">انتخاب این شب</button>
+            ${n.cutscene ? `<button type="button" class="small" onclick="clearNightCutscene('${n.id}')">حذف کاتسین</button>` : ""}
+            <button type="button" class="small danger" onclick="deleteCustomNight('${n.id}')">✕</button>
+          </div>
+        </div>
+      `;
+    }).join("") || `<p class="small">${state.lang === "en" ? "No custom nights added yet." : "هنوز شب اختصاصی اضافه نشده (از شب پیش‌فرض استفاده می‌شود)."}</p>`;
+  }
+
+  let opts = arr => arr.map(x => `<option value="${x.id}">${esc(x.name)}</option>`).join("");
+  $("musicCam").innerHTML = '<option value="">--</option>' + opts(state.cameras);
+  $("musicCam").value = state.musicCam;
+
+  const normalChars = state.characters.filter(c => c.type !== "phantom");
+  const prevRouteChar = $("routeChar").value;
+  $("routeChar").innerHTML = opts(normalChars);
+  if (normalChars.some(c => c.id === prevRouteChar)) $("routeChar").value = prevRouteChar;
+
+  $("ruleList").innerHTML = normalChars.map(ch => {
+    const startCamName = state.cameras.find(c => c.id === ch.startCam)?.name || "تعیین‌نشده";
+    const stepsTxt = (ch.routeSteps || []).map(st => {
+      const cn = state.cameras.find(c => c.id === st.camId)?.name || "?";
+      return `${cn} (${st.delaySec}s)`;
+    }).join(" ← ");
+    return `<div class="item">
+      <strong>${esc(ch.name)}</strong>
+      <span class="small">شروع: ${esc(startCamName)} ${stepsTxt ? "← " + esc(stepsTxt) : ""} ← آفیس (دفع: ${ch.repelMode} | جامپ‌اسکر: ${ch.graceSec}s)</span>
+    </div>`;
+  }).join("") || `<p class="muted">${state.lang === "en" ? "No routes configured." : "مسیر حرکتی ثبت نشده."}</p>`;
+
+  $("audioLureCamCheckboxes").innerHTML = state.cameras.map(c => {
+    const checked = (state.audioLureCams || []).includes(c.id) ? "checked" : "";
+    return `<label style="margin:4px 0"><input type="checkbox" style="width:auto" ${checked} onchange="toggleAudioLureCam('${c.id}', this.checked)"> ${esc(c.name)}</label>`;
+  }).join("") || `<span class="small">${state.lang === "en" ? "Create cameras first" : "ابتدا دوربین بساز"}</span>`;
+
+  $("gameCamList").innerHTML = state.cameras.map(c => `<button data-camid="${c.id}" onclick="selectCamera('${c.id}')">${esc(c.name)}</button>`).join("") || '<span class="small">ابتدا دوربین بساز.</span>';
+  $("stats").textContent = `${state.cameras.length} دوربین · ${state.characters.length} ربات · ${(state.nights || []).length} شب`;
+
+  $("maskPreview").src = state.maskImg || "";
+  $("fontChoice").value = state.font;
+  $("glitchLevel").value = state.glitch ?? 35;
+  $("glitchLabel").textContent = (state.glitch ?? 35) + "٪";
+  $("showMask").checked = state.showMask !== false;
+  $("showAudioLure").checked = state.showAudioLure !== false;
+  $("officePreview").style.backgroundImage = state.officeBg ? `url("${state.officeBg}")` : "";
+
+  if ($("nightLabel")) $("nightLabel").value = state.nightLabel || "Night 1";
+  if ($("nightEndHour")) $("nightEndHour").value = String(state.nightEndHour || 6);
+  if ($("secPerHour")) $("secPerHour").value = state.secPerHour || 60;
+  if ($("gameOverTitle")) $("gameOverTitle").value = state.gameOverTitle || "GAME OVER";
+  if ($("gameOverText")) $("gameOverText").value = state.gameOverText || "";
+  if ($("keyMask")) $("keyMask").value = state.keyMask || "m";
+  if ($("keyCam")) $("keyCam").value = state.keyCam || "c";
+  if ($("keyFlash")) $("keyFlash").value = state.keyFlash || "f";
+  if ($("cornerHintText")) $("cornerHintText").value = state.cornerHintText || "";
+  if ($("cornerHintPos")) $("cornerHintPos").value = state.cornerHintPos || "bottom-right";
+  if ($("cornerHintDuration")) $("cornerHintDuration").value = state.cornerHintDuration ?? 8;
+  if ($("controlInputMode")) $("controlInputMode").value = state.controlInputMode || "buttons";
+  if ($("gameShell")) $("gameShell").classList.toggle("kb-only-mode", (state.controlInputMode || "buttons") === "keyboard");
+  if ($("menuStaticSnow")) $("menuStaticSnow").checked = !!state.menuStaticSnow;
+  if ($("customBgStaticSnow")) $("customBgStaticSnow").checked = !!state.customBgStaticSnow;
+
+  updateMenuPreview();
+  setupMenuCorner();
+  if ($("cameraStyle")) $("cameraStyle").value = state.cameraStyle || "classic";
+  if ($("exportOrientation")) $("exportOrientation").value = state.exportOrientation || "portrait";
+  $("officeFlicker").checked = !!state.officeFlicker;
+  $("flickerMin").value = state.flickerMin ?? 12;
+  $("flickerMax").value = state.flickerMax ?? 28;
+  $("flickerPulses").value = state.flickerPulses ?? 2;
+  $("officeDust").checked = !!state.officeDust;
+  $("dustDensity").value = state.dustDensity ?? 12;
+  $("camGlitch").value = state.glitch ?? 35;
+  $("camNoise").value = state.camNoise ?? 25;
+  $("camScan").value = state.camScan ?? 35;
+  $("camColorShift").checked = state.camColorShift !== false;
+  $("camStatic").checked = state.camStatic !== false;
+  $("camGlitchLabel").textContent = (state.glitch ?? 35) + "٪";
+  $("camNoiseLabel").textContent = (state.camNoise ?? 25) + "٪";
+  $("officeAtmosphere").innerHTML = state.officeDust ? makeDustHTML(state.dustDensity || 12) : "";
+  $("scene").style.setProperty("--office-darkness", (Number(state.officeDarkness ?? 28) / 100).toFixed(2));
+  if ($("officeDarkness")) {
+    $("officeDarkness").value = state.officeDarkness ?? 28;
+    $("officeDarknessLabel").textContent = (state.officeDarkness ?? 28) + "٪";
+  }
+  updateCameraFxPreview();
+
+  applyCustomButtonStyle("maskBtn", state.maskBtnImg);
+  applyCustomButtonStyle("monitorBtn", state.camBtnImg);
+  applyCustomButtonStyle("closeMonitorBtn", state.camCloseBtnImg);
+  applyCustomButtonStyle("audioLureBtn", state.audioBtnImg);
+
+  if ($("gameTitle") && document.activeElement !== $("gameTitle")) $("gameTitle").value = state.title !== undefined ? state.title : "NIGHT SHIFT";
+  if ($("startText") && document.activeElement !== $("startText")) $("startText").value = state.startText !== undefined ? state.startText : "NEW GAME";
+  if ($("camMoveGlitchMs")) $("camMoveGlitchMs").value = state.camMoveGlitchMs ?? 650;
+  $("startTitle").textContent = state.title || $("gameTitle").value || "NIGHT SHIFT";
+  $("startScreen").style.backgroundImage = state.menuBg ? `url("${state.menuBg}")` : "";
+  $("startScreen").classList.toggle("fx-classic", state.menuFx === "classic");
+  $("menuStaticSnowEl").classList.toggle("hidden", !(state.menuStaticSnow || state.menuFx === "snow"));
+  $("officeSnow").classList.toggle("hidden", !state.customBgStaticSnow);
+
+  const mVid = $("menuBgVideoEl");
+  if (state.menuVideo) {
+    if (mVid.src !== state.menuVideo) mVid.src = state.menuVideo;
+    mVid.classList.remove("hidden");
+  } else {
+    mVid.pause();
+    mVid.removeAttribute("src");
+    mVid.classList.add("hidden");
+  }
+
+  setupMenuCorner();
+  $("startButton").textContent = (state.startText || $("startText").value || "NEW GAME").toUpperCase();
+  $("continueButton").classList.toggle("hidden", !localStorage.getItem("nightshift_continue"));
+  $("maskBtn").classList.toggle("hidden", state.showMask === false);
+  $("musicBoxBtn").classList.toggle("hidden", !state.showMusic);
+  $("scene").style.backgroundImage = state.officeBg ? `url("${state.officeBg}")` : "";
+  renderMyProjectsPage();
+}
+
+function applyCustomButtonStyle(btnId, imgData) {
+  const btn = $(btnId);
+  if (!btn) return;
+  if (imgData) {
+    btn.style.backgroundImage = `url("${imgData}")`;
+    btn.classList.add("has-custom-img");
+  } else {
+    btn.style.backgroundImage = "";
+    btn.classList.remove("has-custom-img");
+  }
+}
+
+function toggleAudioLureCam(camId, checked) {
+  if (!Array.isArray(state.audioLureCams)) state.audioLureCams = [];
+  if (checked && !state.audioLureCams.includes(camId)) state.audioLureCams.push(camId);
+  if (!checked) state.audioLureCams = state.audioLureCams.filter(id => id !== camId);
+  save();
+}
+
+function esc(s) {
+  return String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+/* BIND INPUTS */
+$("menuBg").onchange = () => readFile("menuBg", x => { state.menuBg = x; save(); });
+$("menuVideo").onchange = () => readFile("menuVideo", x => { state.menuVideo = x; save(); });
+$("maskImg").onchange = () => readFile("maskImg", x => { state.maskImg = x; save(); });
+$("maskBtnImg").onchange = () => readFile("maskBtnImg", x => { state.maskBtnImg = x; save(); });
+$("camBtnImg").onchange = () => readFile("camBtnImg", x => { state.camBtnImg = x; save(); });
+$("camCloseBtnImg").onchange = () => readFile("camCloseBtnImg", x => { state.camCloseBtnImg = x; save(); });
+$("audioBtnImg").onchange = () => readFile("audioBtnImg", x => { state.audioBtnImg = x; save(); });
+
+$("newspaperImg").onchange = () => readFile("newspaperImg", x => { state.newspaperImg = x; save(); });
+$("introCutscene").onchange = () => readFile("introCutscene", (x, f) => {
+  state.introCutscene = x;
+  state.introCutsceneType = f.type.startsWith("video/") ? "video" : "image";
+  save();
+});
+$("winCutscene").onchange = () => readFile("winCutscene", (x, f) => {
+  state.winCutscene = x;
+  state.winCutsceneType = f.type.startsWith("video/") ? "video" : "image";
+  save();
+});
+$("gameOverImg").onchange = () => readFile("gameOverImg", x => { state.gameOverImg = x; save(); });
+
+$("nightLabel").oninput = () => { state.nightLabel = $("nightLabel").value; save(); };
+$("nightEndHour").onchange = () => { state.nightEndHour = Number($("nightEndHour").value) || 6; save(); };
+$("secPerHour").onchange = () => { state.secPerHour = Math.max(10, Number($("secPerHour").value) || 60); save(); };
+$("gameOverTitle").oninput = () => { state.gameOverTitle = $("gameOverTitle").value; save(); };
+$("gameOverText").oninput = () => { state.gameOverText = $("gameOverText").value; save(); };
+
+$("keyMask").oninput = () => { state.keyMask = $("keyMask").value.toLowerCase(); save(); };
+$("keyCam").oninput = () => { state.keyCam = $("keyCam").value.toLowerCase(); save(); };
+$("keyFlash").oninput = () => { state.keyFlash = $("keyFlash").value.toLowerCase(); save(); };
+$("cornerHintText").oninput = () => { state.cornerHintText = $("cornerHintText").value; save(); };
+$("cornerHintPos").onchange = () => { state.cornerHintPos = $("cornerHintPos").value; save(); };
+$("cornerHintDuration").onchange = () => { state.cornerHintDuration = Math.max(0, Number($("cornerHintDuration").value) || 0); save(); };
+if ($("controlInputMode")) $("controlInputMode").onchange = () => { state.controlInputMode = $("controlInputMode").value; save(); };
+
+$("menuStaticSnow").onchange = () => { state.menuStaticSnow = $("menuStaticSnow").checked; save(); };
+$("customBgStaticSnow").onchange = () => { state.customBgStaticSnow = $("customBgStaticSnow").checked; save(); };
+$("fontChoice").onchange = () => { state.font = $("fontChoice").value; document.body.style.fontFamily = state.font; save(); };
+$("menuFx").onchange = () => { state.menuFx = $("menuFx").value; save(); };
+$("gameTitle").oninput = () => { state.title = $("gameTitle").value; try{localStorage.setItem("nightshift05",JSON.stringify(state));}catch(e){} idbSet("current_project", cloneProjectData(state)); updateMenuPreview(); };
+$("startText").oninput = () => { state.startText = $("startText").value; try{localStorage.setItem("nightshift05",JSON.stringify(state));}catch(e){} idbSet("current_project", cloneProjectData(state)); $("startButton").textContent = (state.startText || $("startText").value || "NEW GAME").toUpperCase(); };
+
+$("officeBg").onchange = () => readFile("officeBg", x => {
+  state.officeBg = x;
+  $("officePreview").style.backgroundImage = `url("${x}")`;
+  $("scene").style.backgroundImage = `url("${x}")`;
+  save();
+});
+
+setupAudioInputs();
+
+function allowedMenuLink(raw) {
+  try {
+    const u = new URL(raw);
+    if (u.protocol !== "https:") return "";
+    const h = u.hostname.toLowerCase().replace(/^www\./, "");
+    return ["youtube.com", "youtu.be", "aparat.com", "rubika.ir", "bale.ai", "bale.app", "t.me", "telegram.me", "gamejolt.com"].some(d => h === d || h.endsWith("." + d)) ? u.href : "";
+  } catch (e) { return ""; }
+}
+function setupMenuCorner() {
+  const a = $("menuCornerLink"), im = $("menuCornerImage");
+  if (!a || !im) return;
+  const url = allowedMenuLink(state.menuLinkUrl || "");
+  if (state.menuLinkImg && url) {
+    im.src = state.menuLinkImg;
+    a.href = url;
+    a.classList.remove("hidden");
+  } else a.classList.add("hidden");
+}
+if ($("menuLinkUrl")) {
+  $("menuLinkUrl").value = state.menuLinkUrl || "";
+  $("menuLinkUrl").onchange = () => {
+    state.menuLinkUrl = allowedMenuLink($("menuLinkUrl").value);
+    $("menuLinkUrl").value = state.menuLinkUrl;
+    if (!state.menuLinkUrl) alert("این دامنه در فهرست لینک‌های مجاز نیست.");
+    save();
+  };
+}
+if ($("menuLinkImg")) $("menuLinkImg").onchange = () => readFile("menuLinkImg", x => { state.menuLinkImg = x; save(); });
+if ($("cameraStyle")) {
+  $("cameraStyle").value = state.cameraStyle || "classic";
+  $("cameraStyle").onchange = () => { state.cameraStyle = $("cameraStyle").value; save(); updateCameraFxPreview(); };
+}
+if ($("exportOrientation")) {
+  $("exportOrientation").value = state.exportOrientation || "portrait";
+  $("exportOrientation").onchange = () => { state.exportOrientation = $("exportOrientation").value; save(); };
+}
+
+function bindRange(id, key, labelId, suffix = "٪") {
+  const el = $(id);
+  if (!el) return;
+  el.oninput = () => {
+    state[key] = Number(el.value);
+    if (labelId) $(labelId).textContent = state[key] + suffix;
+    save();
+    updateCameraFxPreview();
+    if (selectedCam) refreshCam();
+  };
+}
+if ($("officeFlicker")) $("officeFlicker").onchange = () => { state.officeFlicker = $("officeFlicker").checked; save(); };
+["flickerMin", "flickerMax", "flickerPulses", "dustDensity"].forEach(id => {
+  const el = $(id);
+  if (el) el.onchange = () => {
+    state[id] = Number(el.value);
+    if (id === "dustDensity" && $("officeAtmosphere")) $("officeAtmosphere").innerHTML = state.officeDust ? makeDustHTML(state.dustDensity) : "";
+    save();
+  };
+});
+if ($("officeDarkness")) $("officeDarkness").oninput = () => {
+  state.officeDarkness = Number($("officeDarkness").value);
+  if ($("officeDarknessLabel")) $("officeDarknessLabel").textContent = state.officeDarkness + "٪";
+  if ($("scene")) $("scene").style.setProperty("--office-darkness", (state.officeDarkness / 100).toFixed(2));
+  save();
+};
+if ($("officeDust")) $("officeDust").onchange = () => {
+  state.officeDust = $("officeDust").checked;
+  if ($("officeAtmosphere")) $("officeAtmosphere").innerHTML = state.officeDust ? makeDustHTML(state.dustDensity) : "";
+  save();
+};
+bindRange("camGlitch", "glitch", "camGlitchLabel");
+bindRange("camNoise", "camNoise", "camNoiseLabel");
+bindRange("camScan", "camScan", null);
+$("camColorShift").onchange = () => { state.camColorShift = $("camColorShift").checked; save(); updateCameraFxPreview(); if (selectedCam) refreshCam(); };
+$("camStatic").onchange = () => { state.camStatic = $("camStatic").checked; save(); updateCameraFxPreview(); if (selectedCam) refreshCam(); };
+if ($("camMoveGlitchMs")) $("camMoveGlitchMs").onchange = () => { state.camMoveGlitchMs = Math.max(150, Number($("camMoveGlitchMs").value) || 650); save(); };
+if ($("camMoveGlitchImg")) $("camMoveGlitchImg").onchange = () => readFile("camMoveGlitchImg", x => { state.camMoveGlitchImg = x; save(); });
+$("glitchLevel").oninput = () => { state.glitch = +$("glitchLevel").value; save(); };
+$("showMask").onchange = () => { state.showMask = $("showMask").checked; renderAll(); };
+$("showAudioLure").onchange = () => { state.showAudioLure = $("showAudioLure").checked; renderAll(); };
+
+function updateMenuPreview() {
+  let p = $("menuPreview");
+  p.style.backgroundImage = state.menuBg ? `url("${state.menuBg}")` : "";
+  $("menuPreviewTitle").textContent = state.title || $("gameTitle").value || "NIGHT SHIFT";
+  p.classList.toggle("menu-glitch", state.menuFx === "pulse" || state.menuFx === "scan");
+  p.classList.toggle("fx-classic", state.menuFx === "classic");
+  $("menuPreviewSnow").classList.toggle("hidden", !(state.menuStaticSnow || state.menuFx === "snow"));
+  $("menuPreviewTitle").style.animation = state.menuFx === "flicker" ? "menuPulse 1s infinite" : "";
+  const pv = $("menuPreviewVideo");
+  if (state.menuVideo) {
+    if (pv.src !== state.menuVideo) pv.src = state.menuVideo;
+    pv.classList.remove("hidden");
+  } else {
+    pv.pause();
+    pv.removeAttribute("src");
+    pv.classList.add("hidden");
+  }
+}
+
+/* GAMEPLAY RUNTIME STATE */
+let running = false;
+let nightEnded = false;
+let startedAt = 0;
+let selectedCam = null;
+let flashOn = false;
+let maskOn = false;
+let tick = null;
+let officeLightTimer = null;
+let officePulseTimer = null;
+let hintHideTimer = null;
+let nightIntroTimer = null;
+let cutsceneCallback = null;
+let jsAnimTimer = null;
+let jsEndTimer = null;
+let botRuntime = [];
+let activePhantom = null;
+
+function clearAllRuntimeTimers() {
+  if (tick) { clearInterval(tick); tick = null; }
+  if (officeLightTimer) { clearTimeout(officeLightTimer); officeLightTimer = null; }
+  if (officePulseTimer) { clearTimeout(officePulseTimer); officePulseTimer = null; }
+  if (hintHideTimer) { clearTimeout(hintHideTimer); hintHideTimer = null; }
+  if (nightIntroTimer) { clearTimeout(nightIntroTimer); nightIntroTimer = null; }
+  if (jsAnimTimer) { clearInterval(jsAnimTimer); jsAnimTimer = null; }
+  if (jsEndTimer) { clearTimeout(jsEndTimer); jsEndTimer = null; }
+  if (camMoveGlitchTimer) { clearTimeout(camMoveGlitchTimer); camMoveGlitchTimer = null; }
+}
+
+function stopOfficeLighting() {
+  if (officeLightTimer) { clearTimeout(officeLightTimer); officeLightTimer = null; }
+  if (officePulseTimer) { clearTimeout(officePulseTimer); officePulseTimer = null; }
+  $("scene").classList.remove("office-dim", "office-lit");
+}
+
+function startOfficeLighting() {
+  stopOfficeLighting();
+  if (!state.officeFlicker) return;
+  const schedule = () => {
+    if (!running || nightEnded) return;
+    const min = Math.max(5, Number(state.flickerMin) || 12), max = Math.max(min, Number(state.flickerMax) || 28);
+    officeLightTimer = setTimeout(() => {
+      if (!running || nightEnded) return;
+      if (!$("monitor").classList.contains("open") && !maskOn) {
+        const pulses = Math.max(1, Math.min(3, Number(state.flickerPulses) || 2));
+        let n = 0;
+        const pulse = () => {
+          if (!running || nightEnded || n >= pulses * 2) { $("scene").classList.remove("office-dim"); return; }
+          $("scene").classList.toggle("office-dim", n % 2 === 0);
+          n++;
+          officePulseTimer = setTimeout(pulse, 95);
+        };
+        pulse();
+      }
+      schedule();
+    }, (min + Math.random() * (max - min)) * 1000);
+  };
+  schedule();
+}
+
+function hideMediaOverlayClean() {
+  const ov = $("mediaCutsceneOverlay");
+  const img = $("cutsceneImgEl");
+  const vid = $("cutsceneVidEl");
+  ov.classList.remove("open");
+  img.classList.add("hidden");
+  img.removeAttribute("src");
+  vid.classList.add("hidden");
+  vid.onended = null;
+  try { vid.pause(); vid.removeAttribute("src"); vid.load(); } catch (e) {}
+}
+
+function showMediaOverlay(src, type, onDone) {
+  hideMediaOverlayClean();
+  if (!src) {
+    if (onDone) onDone();
+    return;
+  }
+  const ov = $("mediaCutsceneOverlay");
+  const img = $("cutsceneImgEl");
+  const vid = $("cutsceneVidEl");
+  let completed = false;
+  cutsceneCallback = () => {
+    if (completed) return;
+    completed = true;
+    cutsceneCallback = null;
+    hideMediaOverlayClean();
+    if (onDone) onDone();
+  };
+  if (type === "video") {
+    vid.src = src;
+    vid.classList.remove("hidden");
+    vid.onended = () => { if (cutsceneCallback) cutsceneCallback(); };
+    vid.play().catch(() => {});
+  } else {
+    img.src = src;
+    img.classList.remove("hidden");
+  }
+  ov.classList.add("open");
+}
+
+function skipCurrentCutscene() {
+  if (cutsceneCallback) cutsceneCallback();
+}
+
+function showNightIntro(onComplete) {
+  const activeN = getActiveNightConfig();
+  const ov = $("nightIntroOverlay");
+  $("nightIntroTitle").textContent = (activeN && activeN.name) || state.nightLabel || "Night 1";
+  const endH = Number((activeN && activeN.endHour) || state.nightEndHour) || 6;
+  $("nightIntroSub").textContent = `12:00 AM — ${endH}:00 AM`;
+  ov.classList.add("open");
+  if (nightIntroTimer) clearTimeout(nightIntroTimer);
+  nightIntroTimer = setTimeout(() => {
+    nightIntroTimer = null;
+    ov.classList.remove("open");
+    if (onComplete) onComplete();
+  }, 2700);
+}
+
+function startGame(continueSaved = false) {
+  clearAllRuntimeTimers();
+  stopAllGameAudio();
+  hideMediaOverlayClean();
+  running = false;
+  nightEnded = false;
+
+  $("startScreen").classList.add("hidden");
+  $("gameSettings").classList.remove("open");
+
+  let saved = 0;
+  try { saved = Number(localStorage.getItem("nightshift_continue") || 0); } catch (e) {}
+  let resume = continueSaved && saved > 0;
+
+  const launchActualNight = () => {
+    showNightIntro(() => {
+      beginNightLoop(resume ? saved : 0);
+    });
+  };
+
+  if (!resume) {
+    if (state.newspaperImg) {
+      showMediaOverlay(state.newspaperImg, "image", () => {
+        if (state.introCutscene) {
+          showMediaOverlay(state.introCutscene, state.introCutsceneType || "image", launchActualNight);
+        } else {
+          launchActualNight();
+        }
+      });
+      return;
+    } else if (state.introCutscene) {
+      showMediaOverlay(state.introCutscene, state.introCutsceneType || "image", launchActualNight);
+      return;
+    }
+  }
+  launchActualNight();
+}
+
+function beginNightLoop(resumeSec = 0) {
+  clearAllRuntimeTimers();
+  running = true;
+  nightEnded = false;
+  startOfficeLighting();
+  const isKbOnly = (state.controlInputMode || "buttons") === "keyboard";
+  $("gameShell").classList.toggle("kb-only-mode", isKbOnly);
+  $("gameShell").classList.remove("monitor-active");
+  $("gameControls").classList.toggle("hidden", isKbOnly);
+  $("flashZoneBtn").classList.toggle("hidden", isKbOnly);
+  startedAt = Date.now() - resumeSec * 1000;
+
+  state.cameras.forEach(c => { c.activeMode = "base"; c.activeChar = ""; });
+
+  activePhantom = null;
+  updateOfficeVisualLayers();
+
+  botRuntime = state.characters.map(ch => {
+    if (ch.type === "phantom") {
+      return {
+        cfg: ch,
+        nextCheckSec: Math.max(5, Number(ch.phantomInterval) || 18),
+        inOffice: false,
+        officeEnterSec: 0,
+        flashProgress: 0
+      };
+    } else {
+      const startCam = ch.startCam || (state.cameras[0]?.id || "");
+      const startImg = ch.startImg || "base";
+      if (startCam) {
+        const c = state.cameras.find(x => x.id === startCam);
+        if (c) { c.activeMode = startImg; c.activeChar = ch.id; }
+      }
+      const firstDelay = (ch.routeSteps && ch.routeSteps.length) ? ch.routeSteps[0].delaySec : (Number(ch.speed) || 12);
+      return {
+        cfg: ch,
+        stepIndex: -1,
+        currentCam: startCam,
+        nextMoveSec: firstDelay,
+        inOffice: false,
+        officeEnterSec: 0
+      };
+    }
+  });
+
+  $("scene").style.backgroundImage = state.officeBg ? `url("${state.officeBg}")` : "";
+  $("gameLoc").textContent = "OFFICE";
+  $("nightClock").textContent = "12 AM";
+
+  startOfficeAudio();
+  setupCornerHint();
+
+  toggleMonitor(false);
+  tick = setInterval(gameTick, 250);
+}
+
+function setupCornerHint() {
+  const box = $("cornerHintBox");
+  if (hintHideTimer) clearTimeout(hintHideTimer);
+  const txt = (state.cornerHintText || "").trim();
+  if (!txt) {
+    box.classList.add("hidden");
+    return;
+  }
+  box.textContent = txt;
+  box.className = "corner-hint-box " + (state.cornerHintPos || "bottom-right");
+  box.style.opacity = "1";
+  const dur = Number(state.cornerHintDuration) || 0;
+  if (dur > 0) {
+    hintHideTimer = setTimeout(() => {
+      box.style.opacity = "0";
+      setTimeout(() => box.classList.add("hidden"), 450);
+    }, dur * 1000);
+  }
+}
+
+function updateOfficeVisualLayers() {
+  const monitorOpen = $("monitor").classList.contains("open");
+  const animLayer = $("officeAnimLayer");
+  const pLayer = $("phantomOfficeLayer");
+
+  if (!running || nightEnded || monitorOpen) {
+    animLayer.style.display = "none";
+    animLayer.style.backgroundImage = "";
+    pLayer.style.opacity = "0";
+    pLayer.style.backgroundImage = "";
+    return;
+  }
+
+  const officeBot = botRuntime.find(b => b.cfg.type !== "phantom" && b.inOffice);
+  if (officeBot && officeBot.cfg.officeImgs && officeBot.cfg.officeImgs.length) {
+    animLayer.style.backgroundImage = `url("${officeBot.cfg.officeImgs[0]}")`;
+    animLayer.style.display = "block";
+  } else {
+    animLayer.style.display = "none";
+    animLayer.style.backgroundImage = "";
+  }
+
+  if (activePhantom && activePhantom.cfg.phantomImg) {
+    pLayer.style.backgroundImage = `url("${activePhantom.cfg.phantomImg}")`;
+    const op = Math.max(0, 1 - (activePhantom.flashProgress || 0));
+    pLayer.style.opacity = String(op);
+  } else {
+    pLayer.style.opacity = "0";
+    pLayer.style.backgroundImage = "";
+  }
+}
+
+function repelNormalBotFromOffice(bot) {
+  bot.inOffice = false;
+  const startCam = bot.cfg.startCam || (state.cameras[0]?.id || "");
+  bot.stepIndex = -1;
+  bot.currentCam = startCam;
+  const firstDelay = (bot.cfg.routeSteps && bot.cfg.routeSteps.length) ? bot.cfg.routeSteps[0].delaySec : (Number(bot.cfg.speed) || 12);
+  const sec = Math.floor((Date.now() - startedAt) / 1000);
+  bot.nextMoveSec = sec + firstDelay;
+  if (startCam) {
+    const c = state.cameras.find(x => x.id === startCam);
+    if (c) { c.activeMode = bot.cfg.startImg || "base"; c.activeChar = bot.cfg.id; }
+  }
+  updateOfficeVisualLayers();
+  if (selectedCam) refreshCam();
+}
+
+function triggerJumpscare(charCfg) {
+  if (nightEnded) return;
+  running = false;
+  nightEnded = true;
+  activePhantom = null;
+  clearAllRuntimeTimers();
+  stopAllGameAudio();
+  toggleMonitor(false);
+  if (maskOn) {
+    maskOn = false;
+    $("maskOverlay").classList.remove("on");
+    $("gameShell").classList.remove("mask-active", "monitor-active");
+  }
+  updateOfficeVisualLayers();
+  $("gameControls").classList.add("hidden");
+  $("flashZoneBtn").classList.add("hidden");
+
+  const frames = charCfg.jsFrames || [];
+  playOneShot(charCfg.jsSound, 0.95);
+
+  if (frames.length) {
+    const ov = $("jumpscareOverlay");
+    const img = $("jumpscareImg");
+    let idx = 0;
+    img.src = frames[0];
+    ov.classList.add("open");
+    jsAnimTimer = setInterval(() => {
+      if (!nightEnded) { clearInterval(jsAnimTimer); return; }
+      idx = (idx + 1) % frames.length;
+      img.src = frames[idx];
+    }, 75);
+    jsEndTimer = setTimeout(() => {
+      if (jsAnimTimer) { clearInterval(jsAnimTimer); jsAnimTimer = null; }
+      ov.classList.remove("open");
+      img.removeAttribute("src");
+      stopAllOneShots();
+      showGameOverScreen();
+    }, 1700);
+  } else {
+    showGameOverScreen();
+  }
+}
+
+function showGameOverScreen() {
+  try { localStorage.removeItem("nightshift_continue"); } catch (e) {}
+  stopAllGameAudio();
+  const ov = $("gameOverOverlay");
+  ov.style.backgroundImage = state.gameOverImg ? `url("${state.gameOverImg}")` : "";
+  $("gameOverTitleEl").textContent = state.gameOverTitle || "GAME OVER";
+  $("gameOverTextEl").textContent = state.gameOverText || "You didn't survive the night...";
+  ov.classList.add("open");
+  $("gameStatus").textContent = "Game Over";
+}
+
+function getCutsceneForFinishedNight() {
+  const activeN = getActiveNightConfig();
+  if (activeN && activeN.cutscene) {
+    return { src: activeN.cutscene, type: activeN.cutsceneType || "image" };
+  }
+  if (state.winCutscene) {
+    return { src: state.winCutscene, type: state.winCutsceneType || "image" };
+  }
+  return null;
+}
+
+function handleNightVictory() {
+  if (nightEnded) return;
+  running = false;
+  nightEnded = true;
+  activePhantom = null;
+  clearAllRuntimeTimers();
+  stopAllGameAudio();
+  toggleMonitor(false);
+  if (maskOn) {
+    maskOn = false;
+    $("maskOverlay").classList.remove("on");
+    $("gameShell").classList.remove("mask-active", "monitor-active");
+  }
+  updateOfficeVisualLayers();
+  $("gameControls").classList.add("hidden");
+  $("flashZoneBtn").classList.add("hidden");
+  try { localStorage.removeItem("nightshift_continue"); } catch (e) {}
+
+  const activeN = getActiveNightConfig();
+  const endH = Number((activeN && activeN.endHour) || state.nightEndHour) || 6;
+  const completedLabel = (activeN && activeN.name) || state.nightLabel || "Night 1";
+  $("nightClock").textContent = `${endH} AM`;
+
+  const cut = getCutsceneForFinishedNight();
+  if (cut && cut.src) {
+    showMediaOverlay(cut.src, cut.type, () => {
+      resetGame();
+    });
+  } else {
+    alert(`${endH}:00 AM — ${completedLabel} Complete!`);
+    resetGame();
+  }
+}
+
+function gameTick() {
+  if (!running || nightEnded) return;
+  const sec = Math.floor((Date.now() - startedAt) / 1000);
+  try { localStorage.setItem("nightshift_continue", String(sec)); } catch (e) {}
+
+  const activeN = getActiveNightConfig();
+  const secPerHr = Math.max(10, Number(state.secPerHour) || 60);
+  const endHour = Number((activeN && activeN.endHour) || state.nightEndHour) || 6;
+  const elapsedHours = Math.floor(sec / secPerHr);
+
+  if (elapsedHours >= endHour) {
+    handleNightVictory();
+    return;
+  }
+  $("nightClock").textContent = (elapsedHours === 0 ? 12 : elapsedHours) + " AM";
+
+  const monitorOpen = $("monitor").classList.contains("open");
+  let activeLabels = [];
+
+  for (let i = 0; i < botRuntime.length; i++) {
+    if (!running || nightEnded) return;
+    const bot = botRuntime[i];
+    const ch = bot.cfg;
+
+    // 1. PHANTOM LOGIC (Never in cameras, appears in office only when monitor is closed)
+    if (ch.type === "phantom") {
+      if (monitorOpen) {
+        if (bot.inOffice && ch.phantomBehavior === "monitor") {
+          bot.inOffice = false;
+          if (activePhantom === bot) activePhantom = null;
+        }
+        updateOfficeVisualLayers();
+        continue;
+      }
+      if (!bot.inOffice && !activePhantom) {
+        if (sec >= bot.nextCheckSec) {
+          bot.nextCheckSec = sec + (Number(ch.phantomInterval) || 18);
+          if (!monitorOpen && Math.random() < 0.65) {
+            bot.inOffice = true;
+            bot.officeEnterSec = sec;
+            bot.flashProgress = 0;
+            activePhantom = bot;
+            updateOfficeVisualLayers();
+          }
+        }
+      } else if (bot.inOffice && activePhantom === bot) {
+        if (ch.phantomBehavior === "monitor") {
+          if (monitorOpen) {
+            bot.inOffice = false;
+            activePhantom = null;
+            updateOfficeVisualLayers();
+            continue;
+          }
+        } else if (ch.phantomBehavior === "flashlight") {
+          if (flashOn && !monitorOpen) {
+            bot.flashProgress += 0.25;
+            updateOfficeVisualLayers();
+            if (bot.flashProgress >= 1) {
+              bot.inOffice = false;
+              activePhantom = null;
+              updateOfficeVisualLayers();
+              continue;
+            }
+          }
+        }
+        if (sec - bot.officeEnterSec >= (Number(ch.graceSec) || 3)) {
+          triggerJumpscare(ch);
+          return;
+        }
+      }
+      continue;
+    }
+
+    // 2. NORMAL ANIMATRONIC ROUTE LOGIC
+    if (!bot.inOffice && monitorOpen && selectedCam && bot.currentCam === selectedCam) {
+      const wm = ch.camWatchMode || "none";
+      if (wm !== "none") {
+        bot.watchTicks = (bot.watchTicks || 0) + 1;
+        if (bot.watchTicks >= 8) {
+          bot.watchTicks = 0;
+          const prevC = state.cameras.find(c => c.id === bot.currentCam);
+          if (prevC && prevC.activeChar === ch.id) { prevC.activeMode = "base"; prevC.activeChar = ""; }
+          if (wm === "leave") {
+            bot.stepIndex = -1;
+            bot.currentCam = ch.startCam || (state.cameras[0]?.id || "");
+          } else if (wm === "retreat") {
+            bot.stepIndex = Math.max(-1, bot.stepIndex - 1);
+            if (bot.stepIndex === -1) {
+              bot.currentCam = ch.startCam || (state.cameras[0]?.id || "");
+            } else if (ch.routeSteps && ch.routeSteps[bot.stepIndex]) {
+              bot.currentCam = ch.routeSteps[bot.stepIndex].camId;
+            }
+          }
+          const newC = state.cameras.find(c => c.id === bot.currentCam);
+          if (newC) {
+            newC.activeMode = bot.stepIndex === -1 ? (ch.startImg || "base") : ((ch.routeSteps[bot.stepIndex]?.variantId) || "base");
+            newC.activeChar = ch.id;
+          }
+          triggerCamMoveGlitch();
+          refreshCam();
+          bot.nextMoveSec = sec + (Number(ch.speed) || 10);
+        }
+      }
+    } else {
+      bot.watchTicks = 0;
+    }
+
+    if (bot.inOffice) {
+      const repel = ch.repelMode || "mask";
+      if (repel === "mask" && maskOn) {
+        repelNormalBotFromOffice(bot);
+        continue;
+      }
+      if (repel === "flashlight" && flashOn && !monitorOpen) {
+        repelNormalBotFromOffice(bot);
+        continue;
+      }
+      if (sec - bot.officeEnterSec >= (Number(ch.graceSec) || 4)) {
+        triggerJumpscare(ch);
+        return;
+      }
+      activeLabels.push(`${ch.name} در آفیس!`);
+    } else {
+      if (sec >= bot.nextMoveSec) {
+        if (bot.currentCam) {
+          const prevC = state.cameras.find(c => c.id === bot.currentCam);
+          if (prevC && prevC.activeChar === ch.id) {
+            prevC.activeMode = "base";
+            prevC.activeChar = "";
+          }
+        }
+
+        const steps = ch.routeSteps || [];
+        bot.stepIndex++;
+        if (bot.stepIndex < steps.length) {
+          const step = steps[bot.stepIndex];
+          bot.currentCam = step.camId;
+          bot.nextMoveSec = sec + (Number(step.delaySec) || Number(ch.speed) || 10);
+          const targetCam = state.cameras.find(c => c.id === step.camId);
+          if (targetCam) {
+            targetCam.activeMode = step.variantId || "base";
+            targetCam.activeChar = ch.id;
+            if (selectedCam === targetCam.id) { triggerCamMoveGlitch(); refreshCam(); }
+          }
+        } else {
+          bot.inOffice = true;
+          bot.currentCam = "OFFICE";
+          bot.officeEnterSec = sec;
+          if (ch.officeSound) playOneShot(ch.officeSound, 0.85);
+          updateOfficeVisualLayers();
+          if (selectedCam) refreshCam();
+        }
+      }
+      if (!bot.inOffice && bot.currentCam) {
+        const cn = state.cameras.find(c => c.id === bot.currentCam)?.name || "";
+        if (cn) activeLabels.push(`${ch.name} → ${cn}`);
+      }
+    }
+  }
+
+  if (running && !nightEnded) {
+    $("gameStatus").textContent = `زمان: ${sec} ثانیه`;
+    $("aiStatus").textContent = activeLabels.length ? activeLabels.join(" | ") : "هوش مصنوعی: فعال";
+  }
+}
+
+function triggerCameraAudioLure() {
+  if (!running || nightEnded || !selectedCam) return;
+  if (!(state.audioLureCams || []).includes(selectedCam)) return;
+  playOneShot(state.audioLureSound, 0.9);
+
+  botRuntime.forEach(bot => {
+    if (bot.cfg.type === "phantom") return;
+    if (bot.inOffice && bot.cfg.repelMode === "audio") {
+      bot.inOffice = false;
+      bot.currentCam = selectedCam;
+      bot.stepIndex = Math.max(-1, (bot.cfg.routeSteps || []).findIndex(s => s.camId === selectedCam));
+      const sec = Math.floor((Date.now() - startedAt) / 1000);
+      bot.nextMoveSec = sec + (Number(bot.cfg.speed) || 10);
+      const c = state.cameras.find(x => x.id === selectedCam);
+      if (c) {
+        c.activeMode = (c.variants && c.variants.length) ? c.variants[0].id : "base";
+        c.activeChar = bot.cfg.id;
+      }
+      updateOfficeVisualLayers();
+      refreshCam();
+    }
+  });
+}
+
+function resetGame() {
+  clearAllRuntimeTimers();
+  stopAllGameAudio();
+  hideMediaOverlayClean();
+  running = false;
+  nightEnded = true;
+  selectedCam = null;
+  flashOn = false;
+  maskOn = false;
+  activePhantom = null;
+  botRuntime = [];
+
+  $("gameControls").classList.add("hidden");
+  $("flashZoneBtn").classList.add("hidden");
+  $("flashZoneBtn").classList.remove("active");
+  $("monitor").classList.remove("open");
+  $("scene").classList.remove("flash");
+  $("maskOverlay").classList.remove("on");
+  $("gameShell").classList.remove("mask-active", "monitor-active");
+  $("nightIntroOverlay").classList.remove("open");
+  $("jumpscareOverlay").classList.remove("open");
+  $("jumpscareImg").removeAttribute("src");
+  $("gameOverOverlay").classList.remove("open");
+  $("cornerHintBox").classList.add("hidden");
+  updateOfficeVisualLayers();
+
+  $("startScreen").classList.remove("hidden");
+  $("gameStatus").textContent = "برای شروع، دکمه منو را بزن.";
+  $("aiStatus").textContent = "هوش مصنوعی: آماده";
+  $("nightClock").textContent = "12 AM";
+  $("gameLoc").textContent = "OFFICE";
+
+  if (state.menuMusic) startMenuMusic();
+}
+
+function openGameSettings() {
+  if (running) return;
+  $("gameSettings").classList.add("open");
+  $("settingBrightness").value = 100;
+  $("settingGlitch").value = state.glitch ?? 35;
+  $("settingReducedMotion").checked = false;
+}
+function closeGameSettings() {
+  $("gameSettings").classList.remove("open");
+}
+
+function exitToBuilder() {
+  clearAllRuntimeTimers();
+  stopAllGameAudio();
+  hideMediaOverlayClean();
+  if (running) {
+    let sec = Math.floor((Date.now() - startedAt) / 1000);
+    try { localStorage.setItem("nightshift_continue", String(sec)); } catch (e) {}
+    running = false;
+  }
+  nightEnded = true;
+  activePhantom = null;
+  updateOfficeVisualLayers();
+  $("gameSettings").classList.remove("open");
+  $("gameControls").classList.add("hidden");
+  $("flashZoneBtn").classList.add("hidden");
+  $("startScreen").classList.remove("hidden");
+  showPage("dashboard");
+}
+
+$("settingBrightness").oninput = () => { $("gameShell").style.filter = `brightness(${$("settingBrightness").value}%)`; };
+$("settingGlitch").oninput = () => {
+  state.glitch = +$("settingGlitch").value;
+  $("glitchLevel").value = state.glitch;
+  $("glitchLabel").textContent = state.glitch + "٪";
+  if (selectedCam) refreshCam();
+};
+$("settingReducedMotion").onchange = () => { document.body.classList.toggle("reduced-motion", $("settingReducedMotion").checked); };
+
+function toggleMonitor(force) {
+  let open = force === undefined ? !$("monitor").classList.contains("open") : force;
+  if (open && maskOn) return;
+  const wasOpen = $("monitor").classList.contains("open");
+  const isKbOnly = (state.controlInputMode || "buttons") === "keyboard";
+  $("monitor").classList.toggle("open", open);
+  $("gameShell").classList.toggle("monitor-active", open);
+  if (open && activePhantom) {
+    activePhantom.inOffice = false;
+    activePhantom = null;
+  }
+  updateOfficeVisualLayers();
+  if (running && !nightEnded) {
+    $("gameControls").classList.toggle("hidden", isKbOnly);
+    if ($("maskBtn")) $("maskBtn").classList.toggle("hidden", open || state.showMask === false);
+    $("flashZoneBtn").classList.toggle("hidden", open || isKbOnly);
+  }
+  if (open !== wasOpen && running && !nightEnded) playOneShot(state.camToggleSound, 0.8);
+
+  if (open && running && !nightEnded) {
+    if (!selectedCam && state.cameras.length) selectCamera(state.cameras[0].id);
+    else if (selectedCam) refreshCam();
+    const cam = state.cameras.find(c => c.id === selectedCam);
+    startCameraAudio((cam && cam.music) || state.cameraMusic || "");
+  } else {
+    stopCameraAudio();
+  }
+}
+
+function selectCamera(id) {
+  selectedCam = id;
+  let c = state.cameras.find(x => x.id === id);
+  if (!c) return;
+  document.querySelectorAll("#gameCamList button").forEach(b => b.classList.toggle("sel", b.dataset.camid === id));
+  const canLure = state.showAudioLure !== false && (state.audioLureCams || []).includes(id);
+  $("audioLureBtn").classList.toggle("hidden", !canLure);
+  refreshCam();
+  if ($("monitor").classList.contains("open") && running && !nightEnded) {
+    startCameraAudio(c.music || state.cameraMusic || "");
+  }
+}
+
+let camMoveGlitchTimer = null;
+function triggerCamMoveGlitch() {
+  const el = $("camMoveGlitchOverlay");
+  if (!el) return;
+  if (state.camMoveGlitchImg) {
+    el.style.backgroundImage = `url("${state.camMoveGlitchImg}")`;
+    el.classList.remove("noise-only");
+  } else {
+    el.style.backgroundImage = "";
+    el.classList.add("noise-only");
+  }
+  el.classList.add("active");
+  if (camMoveGlitchTimer) clearTimeout(camMoveGlitchTimer);
+  camMoveGlitchTimer = setTimeout(() => {
+    el.classList.remove("active");
+  }, Math.max(150, Number(state.camMoveGlitchMs) || 650));
+}
+
+function refreshCam() {
+  let c = state.cameras.find(x => x.id === selectedCam);
+  if (!c) return;
+  let v = (c.variants || []).find(x => x.id === c.activeMode);
+  let img = v?.img || c.base;
+  $("camFeed").style.backgroundImage = img ? `url("${img}")` : "";
+  $("camFeedLabel").textContent = c.name;
+  $("camFeed").style.setProperty("--glitch", (state.glitch || 0) / 100);
+  $("camFeed").style.setProperty("--noise", (state.camNoise || 0) / 100);
+  $("camFeed").style.setProperty("--scan", (state.camScan || 0) / 100);
+  $("camFeed").classList.toggle("glitch", (state.glitch || 0) > 0);
+  $("camFeed").classList.toggle("fx-noise", (state.camNoise || 0) > 0);
+  $("camFeed").classList.toggle("fx-scan", (state.camScan || 0) > 0);
+  $("camFeed").classList.toggle("fx-color", state.camColorShift !== false);
+  $("camFeed").classList.toggle("fx-static", !!state.camStatic);
+  $("camFeed").classList.toggle("classic-camera", state.cameraStyle !== "clean");
+  $("camFeed").classList.toggle("heavy-camera", state.cameraStyle === "heavy");
+}
+
+function goMusicBox() {
+  if (!state.musicCam) return;
+  selectCamera(state.musicCam);
+  if (running && !nightEnded) startCameraAudio(state.boxMusic || state.cameraMusic || "");
+}
+
+function toggleMask() {
+  if ($("monitor").classList.contains("open")) return;
+  maskOn = !maskOn;
+  if (running && !nightEnded) playOneShot(state.maskToggleSound, 0.85);
+  $("maskOverlay").classList.toggle("on", maskOn);
+  $("gameShell").classList.toggle("mask-active", maskOn);
+  $("maskOverlay").style.backgroundImage = state.maskImg ? `url("${state.maskImg}")` : "";
+  if (maskOn) {
+    startMaskLoopAudio();
+    $("maskCloseBtn").focus();
+  } else {
+    stopMaskLoopAudio();
+  }
+}
+
+function flashlight() {
+  if ($("monitor").classList.contains("open") || maskOn) return;
+  flashOn = !flashOn;
+  if (running && !nightEnded) playOneShot(state.flashToggleSound, 0.85);
+  $("scene").classList.toggle("flash", flashOn);
+  $("flashZoneBtn").classList.toggle("active", flashOn);
+}
+
+document.addEventListener("keydown", e => {
+  if (!running || nightEnded) return;
+  if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
+  const k = e.key.toLowerCase();
+  if (state.keyMask && k === state.keyMask.toLowerCase() && state.showMask !== false) {
+    e.preventDefault();
+    toggleMask();
+  } else if (state.keyCam && k === state.keyCam.toLowerCase()) {
+    e.preventDefault();
+    toggleMonitor();
+  } else if (state.keyFlash && k === state.keyFlash.toLowerCase()) {
+    e.preventDefault();
+    flashlight();
+  }
+});
+
+$("scene").addEventListener("pointermove", e => {
+  let r = $("scene").getBoundingClientRect();
+  $("scene").style.setProperty("--beam-x", ((e.clientX - r.left) / r.width * 100) + "%");
+  $("scene").style.setProperty("--beam-y", ((e.clientY - r.top) / r.height * 100) + "%");
+});
+
+(() => {
+  let el = $("scene"), down = false, last = 0, pos = 50;
+  el.addEventListener("pointerdown", e => {
+    if (!running || nightEnded || $("monitor").classList.contains("open")) return;
+    down = true;
+    last = e.clientX;
+    el.setPointerCapture(e.pointerId);
+  });
+  el.addEventListener("pointermove", e => {
+    if (!down) return;
+    let dx = e.clientX - last;
+    last = e.clientX;
+    let speed = +$("lookSpeed")?.value || 5;
+    pos = Math.max(15, Math.min(85, pos + dx / Math.max(1, el.clientWidth) * 100 * speed / 5));
+    el.style.backgroundPosition = pos + "% center";
+  });
+  ["pointerup", "pointercancel", "lostpointercapture"].forEach(ev => el.addEventListener(ev, () => down = false));
+})();
+
+/* STANDALONE PLAYABLE HTML EXPORT */
+function buildPlayableRuntimeHTML() {
+  const exportState = {
+    ...cloneProjectData(state),
+    title: $("gameTitle").value || "NIGHT SHIFT",
+    startText: $("startText").value || "NEW GAME",
+    exportOrientation: $("exportOrientation")?.value || state.exportOrientation || "portrait"
+  };
+  const payload = JSON.stringify(exportState).replace(/</g, "\\u003c");
+  const encoded = btoa(unescape(encodeURIComponent(payload)));
+
+  const runtime = `<!doctype html><html lang="${exportState.lang === "en" ? "en" : "fa"}" dir="${exportState.lang === "en" ? "ltr" : "rtl"}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>${esc(exportState.title)}</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#03060b;color:#eee;font-family:${exportState.font || "Tahoma"},Arial,sans-serif;overflow:hidden}
+#game{height:100dvh;min-height:100vh;position:relative;background:#05080d;overflow:hidden}#game.portrait{width:min(100vw,56.25dvh);height:min(100dvh,177.78vw);margin:auto}#game.landscape{width:min(100vw,177.78dvh);height:min(100dvh,56.25vw);margin:auto}
+#scene{position:absolute;inset:0;background-position:center;background-size:cover;filter:brightness(1);transition:filter .1s}
+#scene:after{content:"";position:absolute;inset:0;background:rgba(0,0,0,${(Number(exportState.officeDarkness ?? 28) / 100).toFixed(2)});pointer-events:none}
+#scene.beam:before{content:"";position:absolute;z-index:2;inset:0;pointer-events:none;background:radial-gradient(circle at var(--bx,50%) var(--by,48%),#fffb 0%,#fff6 16%,#fff2 35%,transparent 52%);mix-blend-mode:screen}
+#scene.dim{filter:brightness(.18)!important}
+#officeAnimLayer{position:absolute;inset:0;z-index:3;pointer-events:none;background-position:center;background-size:cover;background-repeat:no-repeat;display:none}
+#phantomLayer{position:absolute;inset:0;z-index:4;pointer-events:none;background-position:center;background-size:contain;background-repeat:no-repeat;opacity:0;transition:opacity .12s linear}
+.snow{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.22;background-image:repeating-radial-gradient(circle at 17% 32%,rgba(255,255,255,.85) 0 1px,transparent 1px 3px),repeating-linear-gradient(0deg,rgba(255,255,255,.16) 0 1px,rgba(0,0,0,.25) 1px 3px);background-size:90px 90px,100% 4px;animation:sn .14s steps(2) infinite;mix-blend-mode:screen}@keyframes sn{50%{background-position:23px -17px,0 2px}}
+#dust{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}
+.d{position:absolute;width:2px;height:2px;border-radius:50%;background:#dce8ed88;animation:float var(--t) linear infinite;animation-delay:var(--delay);left:var(--x);bottom:0}
+@keyframes float{to{transform:translate(var(--drift),-110vh);opacity:0}}
+#hud{position:absolute;z-index:10;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;direction:ltr;pointer-events:none}
+#hud span{background:#000b;padding:8px 12px;border-radius:4px}
+#flashZoneBtn{position:absolute;z-index:8;left:50%;top:48%;transform:translate(-50%,-50%);width:150px;height:110px;background:transparent;border:0;cursor:pointer;color:rgba(255,255,255,.45)}
+#flashZoneBtn:before,#flashZoneBtn:after{content:"";position:absolute;width:24px;height:24px;border-color:currentColor;border-style:solid}
+#flashZoneBtn:before{top:0;left:0;border-width:3px 0 0 3px}#flashZoneBtn:after{bottom:0;right:0;border-width:0 3px 3px 0}
+#controls{position:absolute;z-index:16;bottom:14px;left:50%;transform:translateX(-50%);width:min(92%,460px);display:flex;justify-content:space-between;align-items:center}
+#controls button{width:76px;height:66px;background:#111c2bdf;color:#fff;border:1px solid #9aabba;border-radius:5px;background-size:contain;background-position:center;background-repeat:no-repeat}
+.has-img{background-color:transparent!important;border-color:transparent!important;color:transparent!important;font-size:0!important}
+#menu{position:absolute;inset:0;z-index:24;background:#050505 center/cover;display:flex;align-items:flex-start;justify-content:flex-start;padding:8vh 6vw;direction:ltr}
+#menu:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000d,#0003 75%);z-index:1}
+#menuVid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+#menuInner{position:relative;max-width:390px;z-index:2}
+#menu h1{font:bold clamp(28px,6vw,54px) Impact,Arial,sans-serif;text-transform:uppercase;text-shadow:3px 3px #000;margin:0 0 26px}
+#menu button{display:block;background:transparent;border:0;color:#e8edf2;text-align:left;font:22px Georgia,serif;padding:6px 0;cursor:pointer}
+#monitor{display:none;position:absolute;z-index:14;inset:0;background:#03070df7;padding:12px}
+#monitor.open{display:flex;flex-direction:column}
+#mtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+#feed{flex:1;min-height:0;background:#020406 center/cover no-repeat;border:4px solid #aeb8c2;position:relative;overflow:hidden;filter:contrast(1.15) brightness(.78)}
+#feed:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#fff2 0 1px,transparent 2px 4px);opacity:var(--scan,.35)}
+#feed.glitch:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 22px,#f447 23px 25px);opacity:var(--glitch,.35);animation:gl .2s steps(2) infinite}
+@keyframes gl{50%{transform:translateX(4px)}}
+#feedLabel{position:absolute;top:10px;right:10px;background:#000c;padding:8px 12px}
+#camButtons{display:flex;gap:6px;overflow:auto;padding-top:8px}
+#camButtons button,#mtop button,#macts button{background:#15202b;color:#fff;border:1px solid #6e8091;padding:8px 12px;border-radius:4px}
+#mask{display:none;position:absolute;z-index:18;inset:0;background:#09121c center/cover no-repeat}
+#mask.on{display:block}#mask button{position:absolute;bottom:15px;left:12px;right:12px;padding:14px;background:#111c2bee;color:#fff;border:1px solid #fff}
+.ov{position:absolute;inset:0;z-index:30;background:#020306;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+.ov.open{display:flex}
+.ov img,.ov video{max-width:100%;max-height:78%;object-fit:contain}
+#jsOv{z-index:40;background:#000}#jsOv img{width:100%;height:100%;max-height:100%;object-fit:cover;animation:shk .07s infinite}@keyframes shk{25%{transform:translate(-7px,5px) scale(1.06)}75%{transform:translate(7px,-5px) scale(1.06)}}
+#goOv{z-index:38;background:#050508 center/cover no-repeat}#goOv h2{font-size:44px;color:#e03131;margin:0 0 10px;text-shadow:2px 2px #000}
+#hintBox{position:absolute;z-index:11;max-width:250px;background:rgba(8,14,22,.84);border:1px solid #6b8ba4;padding:8px 11px;border-radius:6px;font-size:12px;pointer-events:none;transition:opacity .4s}
+.bottom-right{bottom:14px;right:14px}.bottom-left{bottom:14px;left:14px}.top-right{top:52px;right:14px}.top-left{top:52px;left:14px}
+.hidden{display:none!important}
+.watermark{position:absolute;z-index:50;bottom:6px;left:50%;transform:translateX(-50%);font:800 10px Arial,sans-serif;letter-spacing:2px;color:#f0f6fc;opacity:.78;pointer-events:none;text-shadow:0 1px 4px #000,0 0 8px #000a}
+</style>
+<div id="game">
+  <div id="scene"><div id="bgSnow" class="snow hidden"></div><div id="officeAnimLayer"></div><div id="phantomLayer"></div><div id="dust"></div></div>
+  <button id="flashZoneBtn" class="hidden"></button>
+  <div id="hintBox" class="hidden"></div>
+  <div id="hud"><span id="clock">12 AM</span><span>OFFICE</span></div>
+  <div id="controls" class="hidden"><button id="monitorBtn">CAM</button><button id="maskBtn">MASK</button></div>
+  <div id="monitor"><div id="mtop"><b>CAMERA SYSTEM</b><button id="closeMonitor">CLOSE ✕</button></div><div id="feed"><span id="feedLabel"></span></div><div id="macts" style="margin-top:6px"><button id="lureBtn">🔊 AUDIO</button></div><div id="camButtons"></div></div>
+  <div id="mask"><button id="closeMask">CLOSE MASK ✕</button></div>
+  <div id="menu"><video id="menuVid" class="hidden" autoplay loop muted playsinline></video><div id="menuSnow" class="snow hidden"></div><div id="menuInner"><h1 id="title"></h1><button id="newGame">NEW GAME</button><button id="continue" class="hidden">CONTINUE</button></div></div>
+  <div id="nightOv" class="ov"><h1 id="nightTitle" style="font-size:40px"></h1><p id="nightSub" style="color:#aaa"></p></div>
+  <div id="cutOv" class="ov"><img id="cutImg" class="hidden"><video id="cutVid" class="hidden" playsinline></video><button id="skipCut" style="position:absolute;bottom:18px;right:18px;padding:9px 16px">NEXT ⏭</button></div>
+  <div id="jsOv" class="ov"><img id="jsImg"></div>
+  <div id="goOv" class="ov"><h2 id="goTitle">GAME OVER</h2><p id="goText"></p><button id="goMenuBtn" style="padding:10px 18px;margin-top:14px">MENU</button></div>
+  <div class="watermark">MADE WITH NIGHT SHIFT ENGINE</div>
+</div>
+<script>
+const S=JSON.parse(decodeURIComponent(escape(atob("${encoded}"))));
+const $=id=>document.getElementById(id);
+$("game").classList.add(S.exportOrientation==="landscape"?"landscape":"portrait");
+$("title").textContent=S.title||"NIGHT SHIFT";
+$("newGame").textContent=(S.startText||"NEW GAME").toUpperCase();
+$("menu").style.backgroundImage=S.menuBg?\`url("\${S.menuBg}")\`:"";
+if(S.menuVideo){$("menuVid").src=S.menuVideo;$("menuVid").classList.remove("hidden")}
+if(S.menuStaticSnow||S.menuFx==="snow")$("menuSnow").classList.remove("hidden");
+if(S.customBgStaticSnow)$("bgSnow").classList.remove("hidden");
+$("scene").style.backgroundImage=S.officeBg?\`url("\${S.officeBg}")\`:"";
+$("mask").style.backgroundImage=S.maskImg?\`url("\${S.maskImg}")\`:"";
+if(S.maskBtnImg){$("maskBtn").style.backgroundImage=\`url("\${S.maskBtnImg}")\`;$("maskBtn").classList.add("has-img")}
+if(S.camBtnImg){$("monitorBtn").style.backgroundImage=\`url("\${S.camBtnImg}")\`;$("monitorBtn").classList.add("has-img")}
+if(S.camCloseBtnImg){$("closeMonitor").style.backgroundImage=\`url("\${S.camCloseBtnImg}")\`;$("closeMonitor").classList.add("has-img")}
+if(S.audioBtnImg){$("lureBtn").style.backgroundImage=\`url("\${S.audioBtnImg}")\`;$("lureBtn").classList.add("has-img")}
+if(S.showMask===false)$("maskBtn").classList.add("hidden");
+
+let menuAud=null,offAud=null,camAud=null,camSrc="",maskAud=null,started=0,timer=null,jsIv=null,jsTo=null,cam=null,mask=false,flash=false,running=false,ended=false,bots=[],actPh=null,cutCb=null;
+const shots=new Set();
+function oneShot(src){if(!src||(ended&&!running))return;try{let a=new Audio(src);shots.add(a);const rm=()=>shots.delete(a);a.addEventListener("ended",rm,{once:true});a.addEventListener("error",rm,{once:true});a.play().catch(rm)}catch(e){}}
+function stopShots(){shots.forEach(a=>{try{a.pause();a.currentTime=0;a.src=""}catch(e){}});shots.clear()}
+function stopA(a){if(a)try{a.pause();a.currentTime=0;a.src=""}catch(e){}}
+function startMenuA(){stopAllA();if(!S.menuMusic)return;menuAud=new Audio(S.menuMusic);menuAud.loop=true;menuAud.play().catch(()=>{})}
+function startOffA(){stopA(menuAud);if(!S.officeMusic||!running||ended)return;if(offAud&&!offAud.paused)return;offAud=new Audio(S.officeMusic);offAud.loop=true;offAud.play().catch(()=>{})}
+function startCamA(src){if(!src||!running||ended){stopA(camAud);camAud=null;camSrc="";return}if(camAud&&camSrc===src&&!camAud.paused)return;stopA(camAud);camSrc=src;camAud=new Audio(src);camAud.loop=true;camAud.play().catch(()=>{})}
+function stopAllA(){stopA(menuAud);stopA(offAud);stopA(camAud);stopA(maskAud);stopShots();menuAud=null;offAud=null;camAud=null;maskAud=null;}
+document.addEventListener("pointerdown",()=>{if(!running&&!menuAud&&S.menuMusic)startMenuA()},{once:true});
+
+function activeNightObj(){return (S.nights||[]).find(n=>n.id===S.activeNightId)||(S.nights||[]).find(n=>n.name===S.nightLabel)||null}
+function hideCut(){$("cutOv").classList.remove("open");$("cutImg").classList.add("hidden");$("cutImg").removeAttribute("src");$("cutVid").classList.add("hidden");$("cutVid").onended=null;try{$("cutVid").pause();$("cutVid").removeAttribute("src");$("cutVid").load()}catch(e){}}
+function showCut(src,type,cb){hideCut();if(!src){if(cb)cb();return}let done=false;cutCb=()=>{if(done)return;done=true;cutCb=null;hideCut();if(cb)cb()};if(type==="video"){$("cutVid").src=src;$("cutVid").classList.remove("hidden");$("cutVid").onended=cutCb;$("cutVid").play().catch(()=>{})}else{$("cutImg").src=src;$("cutImg").classList.remove("hidden")}$("cutOv").classList.add("open")}
+$("skipCut").onclick=()=>{if(cutCb)cutCb()};
+
+function launchNight(){
+ let an=activeNightObj();
+ $("nightTitle").textContent=(an&&an.name)||S.nightLabel||"Night 1";
+ $("nightSub").textContent="12:00 AM - "+((an&&an.endHour)||S.nightEndHour||6)+":00 AM";
+ $("nightOv").classList.add("open");
+ setTimeout(()=>{$("nightOv").classList.remove("open");beginLoop()},2600);
+}
+
+function beginLoop(){
+ clearInterval(timer);clearInterval(jsIv);clearTimeout(jsTo);
+ running=true;ended=false;
+ let kbOnly=(S.controlInputMode||"buttons")==="keyboard";
+ $("game").classList.toggle("kb-only",kbOnly);
+ started=Date.now();$("controls").classList.toggle("hidden",kbOnly);$("flashZoneBtn").classList.toggle("hidden",kbOnly);startOffA();
+ if(S.cornerHintText){let h=$("hintBox");h.textContent=S.cornerHintText;h.className=S.cornerHintPos||"bottom-right";if((S.cornerHintDuration||0)>0)setTimeout(()=>h.classList.add("hidden"),S.cornerHintDuration*1000)}
+ (S.cameras||[]).forEach(c=>{c.activeMode="base";c.activeChar=""});
+ actPh=null;updLayers();
+ bots=(S.characters||[]).map(ch=>ch.type==="phantom"?{cfg:ch,nextSec:ch.phantomInterval||18,inOff:false,ent:0,fp:0}:{cfg:ch,step:-1,cam:ch.startCam||(S.cameras[0]?.id||""),nextSec:(ch.routeSteps&&ch.routeSteps[0]?.delaySec)||ch.speed||10,inOff:false,ent:0});
+ bots.forEach(b=>{if(b.cfg.type!=="phantom"&&b.cam){let c=S.cameras.find(x=>x.id===b.cam);if(c){c.activeMode=b.cfg.startImg||"base";c.activeChar=b.cfg.id}}});
+ timer=setInterval(loopTick,250);
+}
+
+function updLayers(){
+ let mOpen=$("monitor").classList.contains("open");
+ if(!running||ended||mOpen){$("officeAnimLayer").style.display="none";$("phantomLayer").style.opacity="0";return}
+ let ob=bots.find(b=>b.cfg.type!=="phantom"&&b.inOff);
+ if(ob&&ob.cfg.officeImgs&&ob.cfg.officeImgs[0]){$("officeAnimLayer").style.backgroundImage=\`url("\${ob.cfg.officeImgs[0]}")\`;$("officeAnimLayer").style.display="block"}else{$("officeAnimLayer").style.display="none"}
+ if(actPh&&actPh.cfg.phantomImg){$("phantomLayer").style.backgroundImage=\`url("\${actPh.cfg.phantomImg}")\`;$("phantomLayer").style.opacity=String(Math.max(0,1-actPh.fp))}else{$("phantomLayer").style.opacity="0"}
+}
+
+function doJs(ch){
+ if(ended)return;running=false;ended=true;actPh=null;clearInterval(timer);clearInterval(jsIv);clearTimeout(jsTo);stopAllA();openMonitor(false);updLayers();$("controls").classList.add("hidden");$("flashZoneBtn").classList.add("hidden");
+ oneShot(ch.jsSound);let f=ch.jsFrames||[];
+ if(f.length){let i=0;$("jsImg").src=f[0];$("jsOv").classList.add("open");jsIv=setInterval(()=>{if(!ended){clearInterval(jsIv);return}i=(i+1)%f.length;$("jsImg").src=f[i]},75);jsTo=setTimeout(()=>{clearInterval(jsIv);$("jsOv").classList.remove("open");$("jsImg").removeAttribute("src");stopShots();doGo()},1700)}else doGo();
+}
+function doGo(){
+ stopAllA();
+ $("goOv").style.backgroundImage=S.gameOverImg?\`url("\${S.gameOverImg}")\`:"";
+ $("goTitle").textContent=S.gameOverTitle||"GAME OVER";$("goText").textContent=S.gameOverText||"";$("goOv").classList.add("open");
+}
+$("goMenuBtn").onclick=()=>location.reload();
+
+function loopTick(){
+ if(!running||ended)return;
+ let an=activeNightObj(),sec=Math.floor((Date.now()-started)/1000),sph=Math.max(10,S.secPerHour||60),eh=(an&&an.endHour)||S.nightEndHour||6,hr=Math.floor(sec/sph);
+ if(hr>=eh){
+  running=false;ended=true;actPh=null;clearInterval(timer);clearInterval(jsIv);clearTimeout(jsTo);stopAllA();openMonitor(false);updLayers();
+  let cut=(an&&an.cutscene)?{src:an.cutscene,type:an.cutsceneType||"image"}:(S.winCutscene?{src:S.winCutscene,type:S.winCutsceneType||"image"}:null);
+  if(cut&&cut.src)showCut(cut.src,cut.type,()=>location.reload());else location.reload();
+  return;
+ }
+ $("clock").textContent=(hr===0?12:hr)+" AM";
+ let mOpen=$("monitor").classList.contains("open");
+ for(let i=0;i<bots.length;i++){
+  if(!running||ended)return;
+  let b=bots[i],ch=b.cfg;
+  if(ch.type==="phantom"){
+   if(mOpen){if(b.inOff&&ch.phantomBehavior==="monitor"){b.inOff=false;if(actPh===b)actPh=null}updLayers();continue}
+   if(!b.inOff&&!actPh&&sec>=b.nextSec){b.nextSec=sec+(ch.phantomInterval||18);if(!mOpen&&Math.random()<.65){b.inOff=true;b.ent=sec;b.fp=0;actPh=b;updLayers()}}
+   else if(b.inOff&&actPh===b){
+    if(ch.phantomBehavior==="monitor"&&mOpen){b.inOff=false;actPh=null;updLayers();continue}
+    if(ch.phantomBehavior==="flashlight"&&flash&&!mOpen){b.fp+=.25;updLayers();if(b.fp>=1){b.inOff=false;actPh=null;updLayers();continue}}
+    if(sec-b.ent>=(ch.graceSec||3)){doJs(ch);return}
+   }
+   continue;
+  }
+  if(b.inOff){
+   let rep=ch.repelMode||"mask";
+   if((rep==="mask"&&mask)||(rep==="flashlight"&&flash&&!mOpen)){b.inOff=false;b.step=-1;b.cam=ch.startCam||(S.cameras[0]?.id||"");b.nextSec=sec+((ch.routeSteps&&ch.routeSteps[0]?.delaySec)||ch.speed||10);updLayers();continue}
+   if(sec-b.ent>=(ch.graceSec||4)){doJs(ch);return}
+  }else if(sec>=b.nextSec){
+   if(b.cam){let pc=S.cameras.find(c=>c.id===b.cam);if(pc&&pc.activeChar===ch.id){pc.activeMode="base";pc.activeChar=""}}
+   let st=ch.routeSteps||[];b.step++;
+   if(b.step<st.length){let s=st[b.step];b.cam=s.camId;b.nextSec=sec+(s.delaySec||ch.speed||10);let tc=S.cameras.find(c=>c.id===s.camId);if(tc){tc.activeMode=s.variantId||"base";tc.activeChar=ch.id;if(cam===tc.id)choose(tc.id)}}
+   else{b.inOff=true;b.cam="OFFICE";b.ent=sec;oneShot(ch.officeSound);updLayers()}
+  }
+ }
+}
+
+$("newGame").onclick=()=>{oneShot(S.menuClickSound);stopA(menuAud);$("menu").style.display="none";if(S.newspaperImg)showCut(S.newspaperImg,"image",()=>{if(S.introCutscene)showCut(S.introCutscene,S.introCutsceneType||"image",launchNight);else launchNight()});else if(S.introCutscene)showCut(S.introCutscene,S.introCutsceneType||"image",launchNight);else launchNight()};
+function openMonitor(on){if(on&&mask)return;let kbOnly=(S.controlInputMode||"buttons")==="keyboard";let w=$("monitor").classList.contains("open");$("monitor").classList.toggle("open",on);$("game").classList.toggle("monitor-active",on);if(on&&actPh){actPh.inOff=false;actPh=null}updLayers();if(running&&!ended){$("controls").classList.toggle("hidden",on||kbOnly);$("flashZoneBtn").classList.toggle("hidden",on||kbOnly)}if(on!==w&&running&&!ended)oneShot(S.camToggleSound);if(on&&running&&!ended){if(!cam&&S.cameras.length)choose(S.cameras[0].id);let c=S.cameras.find(x=>x.id===cam);startCamA((c&&c.music)||S.cameraMusic)}else startCamA("")}
+function choose(id){cam=id;let c=S.cameras.find(x=>x.id===id);if(!c)return;let v=(c.variants||[]).find(x=>x.id===c.activeMode);$("feed").style.backgroundImage=(v?.img||c.base)?\`url("\${v?.img||c.base}")\`:"";$("feedLabel").textContent=c.name;$("lureBtn").classList.toggle("hidden",!(S.showAudioLure!==false&&(S.audioLureCams||[]).includes(id)));if($("monitor").classList.contains("open")&&running&&!ended)startCamA(c.music||S.cameraMusic)}
+$("camButtons").innerHTML=(S.cameras||[]).map(c=>\`<button data-cam="\${c.id}">\${c.name}</button>\`).join("");
+$("camButtons").querySelectorAll("button").forEach(b=>b.onclick=()=>choose(b.dataset.cam));
+$("monitorBtn").onclick=()=>openMonitor(!$("monitor").classList.contains("open"));$("closeMonitor").onclick=()=>openMonitor(false);
+$("maskBtn").onclick=()=>{if($("monitor").classList.contains("open"))return;mask=true;oneShot(S.maskToggleSound);$("mask").classList.add("on");if(S.maskMusic&&running&&!ended){maskAud=new Audio(S.maskMusic);maskAud.loop=true;maskAud.play().catch(()=>{})}};
+$("closeMask").onclick=()=>{mask=false;oneShot(S.maskToggleSound);$("mask").classList.remove("on");stopA(maskAud)};
+$("flashZoneBtn").onclick=()=>{if($("monitor").classList.contains("open")||mask)return;flash=!flash;oneShot(S.flashToggleSound);$("scene").classList.toggle("beam",flash)};
+$("lureBtn").onclick=()=>{if(!running||ended||!cam||!(S.audioLureCams||[]).includes(cam))return;oneShot(S.audioLureSound);bots.forEach(b=>{if(b.inOff&&b.cfg.repelMode==="audio"){b.inOff=false;b.cam=cam;b.nextSec=Math.floor((Date.now()-started)/1000)+(b.cfg.speed||10);updLayers()}})};
+document.addEventListener("keydown",e=>{if(!running||ended)return;let k=e.key.toLowerCase();if(S.keyMask&&k===S.keyMask.toLowerCase()){if(mask)$("closeMask").click();else $("maskBtn").click()}if(S.keyCam&&k===S.keyCam.toLowerCase())$("monitorBtn").click();if(S.keyFlash&&k===S.keyFlash.toLowerCase())$("flashZoneBtn").click()});
+<\/script></div></html>`;
+
+  return runtime;
+}
+
+function exportPlayableGame() {
+  const runtime = buildPlayableRuntimeHTML();
+  const blob = new Blob([runtime], { type: "text/html;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "NightShift-Playable-Game.html";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+  $("exportStatus").textContent = state.lang === "en" ? "HTML game exported!" : "خروجی HTML ساخته شد. فایل را با مرورگر باز کن.";
+}
+
+load();
+$("newProjectBtn").onclick = newProject;
+$("openLastBtn").onclick = () => { $("projectLauncher").style.display = "none"; };
+
+document.addEventListener("pointerdown", () => {
+  if (!menuAudioStarted && !running && !$("startScreen").classList.contains("hidden") && state.menuMusic) {
+    menuAudioStarted = true;
+    startMenuMusic();
+  }
+}, { passive: true });
+</script>
+</body>
+</html>
